@@ -7,8 +7,8 @@
   <rect width="48" height="22" x="8" y="16" rx="2.8" ry="2.8" fill="{{ icon_paper }}"/>
   <rect width="56" height="36" x="4" y="21" rx="2.8" ry="2.8" fill="{{ icon_main_end }}"/>
   <!-- Mortarboard cap -->
-  <path d="M 32,29 19,35.2 32,41.4 45,35.2 Z" fill="{{ icon_ink }}"/>
-  <path d="M 24.5,39.2 V 44.3 C 24.5,46.2 27.8,48 32,48 36.2,48 39.5,46.2 39.5,44.3 V 39.2 L 32,42.8 Z" fill="{{ icon_ink }}"/>
-  <rect x="42.4" y="35.6" width="2.2" height="8.2" rx="1.1" fill="{{ icon_ink }}"/>
-  <circle cx="43.5" cy="44.8" r="1.8" fill="{{ icon_ink }}"/>
+  <path d="M 32,29 19,35.2 32,41.4 45,35.2 Z" fill="{{ icon_edge }}"/>
+  <path d="M 24.5,39.2 V 44.3 C 24.5,46.2 27.8,48 32,48 36.2,48 39.5,46.2 39.5,44.3 V 39.2 L 32,42.8 Z" fill="{{ icon_edge }}"/>
+  <rect x="42.4" y="35.6" width="2.2" height="8.2" rx="1.1" fill="{{ icon_edge }}"/>
+  <circle cx="43.5" cy="44.8" r="1.8" fill="{{ icon_edge }}"/>
 </svg>

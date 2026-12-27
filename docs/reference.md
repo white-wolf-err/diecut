@@ -60,18 +60,18 @@ Renders templates and [alias](../README.md#alias) symlinks into `dist/diecut-<va
 
 ## `convert_papirus.py`
 
-Converts a local Papirus `64x64` icon set (`~/.local/share/icons/Papirus/64x64`) into `generated/papercraft/` templates and regenerates [`manifests/papirus-links.json`](#papirus-links). Concept: [Source layer](../README.md#source-layer).
+Converts a local Papirus icon set (`~/.local/share/icons/Papirus/64x64`, plus `32x32/emblems` for `emblems`) into `generated/papercraft/` templates and regenerates [`manifests/papirus-links.json`](#papirus-links). Concept: [Source layer](../README.md#source-layer).
 
 ```bash
 ./convert_papirus.py (--pilot | --all) \
-  [--contexts {apps,places,mimetypes,devices} ...]
+  [--contexts {apps,places,mimetypes,devices,emblems} ...]
 ```
 
 | Flag | Default | Effect |
 | :--- | :--- | :--- |
 | `--pilot` | required (or `--all`) | Renders a side-by-side conversion check sheet. |
 | `--all` | required (or `--pilot`) | Converts all matching Papirus icons into `generated/papercraft/`. |
-| `--contexts` | all 4 | Limits conversion to selected contexts (`apps`, `places`, `mimetypes`, `devices`). |
+| `--contexts` | `apps` | Limits conversion to selected contexts (`apps`, `places`, `mimetypes`, `devices`, `emblems`). |
 
 ---
 
@@ -86,7 +86,7 @@ Converts finalized Papercraft templates into uniform pixel-art templates under `
   [--alpha-thresh FLOAT] \
   [--supersample INT] \
   [--jobs INT] \
-  [--contexts {apps,places,mimetypes,devices} ...]
+  [--contexts {apps,places,mimetypes,devices,emblems} ...]
 ```
 
 | Flag | Default | Effect |
@@ -99,7 +99,7 @@ Converts finalized Papercraft templates into uniform pixel-art templates under `
 | `--alpha-thresh` | see source | Alpha coverage cutoff for cell occupancy. |
 | `--supersample` | see source | Supersampling multiplier before majority-vote pooling. |
 | `--jobs` | CPU count | Parallel worker processes. |
-| `--contexts` | all 4 | Limits generation to selected contexts (`apps`, `places`, `mimetypes`, `devices`). |
+| `--contexts` | all | Limits generation to selected contexts (`apps`, `places`, `mimetypes`, `devices`, `emblems`). Auto-converted `mimetypes` use `pad=1` to match hand-pixeled 26-cell height. |
 
 ---
 
@@ -141,7 +141,7 @@ Accepts either explicit `icon_*` keys (highest priority), base semantic keys (`b
 When `background`, `foreground`, and `accent` are present, [`load_config`](../diecut.py) derives missing `icon_*` tokens as follows (any explicit `icon_*` key overrides the derived value):
 
 - **`mode = "dark"` (default):** `icon_paper` uses `bright_foreground` (or `foreground`); `icon_body` uses `background`; `icon_shadow` uses `darker_background` (or `mix(bg, #000000, 0.5)`); `icon_contrast` equals `icon_shadow`.
-- **`mode = "light"`:** `icon_paper` uses `background`; `icon_body` uses `lighter_background` (or `mix(bg, fg, 0.06)`); `icon_shadow` mixes `dark_background` toward `foreground`; `icon_contrast` equals `foreground`.
+- **`mode = "light"`:** `icon_paper` mixes `background` toward `foreground` by `0.14` so outer paper silhouettes stay visible on light surfaces; `icon_body` uses `lighter_background` (or `mix(bg, fg, 0.06)`); `icon_shadow` mixes `dark_background` toward `foreground`; `icon_contrast` equals `foreground`.
 - **`icon_main_end`:** `mix(icon_main, icon_paper, 0.3)`.
 - **`icon_mark`:** first qualifying magenta (hue 245–290°), else warm yellow/green/orange (hue 30–55°) separated from `icon_main` by ≥ 25°, else `icon_main` rotated +40°.
 - **`icon_edge`:** `muted` when contrast thresholds pass, else `mix(icon_body, fg, 0.25)`.
@@ -160,8 +160,8 @@ Every [template](../README.md#template) uses only these 11 placeholders. Tokyo N
 | `{{ icon_mark }}` | `#bb9af7` | Secondary focal accent (crescents, badges, cursors) |
 | `{{ icon_paper }}` | `#c0caf5` | Bright cutout, document face, or label layer |
 | `{{ icon_body }}` | `#1a1b26` | App window, card, or dark container fill |
-| `{{ icon_edge }}` | `#414868` | Hairline container border and subtle Arcade folder emblem |
-| `{{ icon_ink }}` | `#565f89` | Muted lines, inactive bars, and subtle Papercraft folder emblem |
+| `{{ icon_edge }}` | `#414868` | Hairline container border and subtle folder emblems (both variants) |
+| `{{ icon_ink }}` | `#565f89` | Muted lines and inactive UI bars |
 | `{{ icon_shadow }}` | `#0e0e14` | Flat hard drop shadow (Papercraft) or optional outline (Arcade) |
 | `{{ icon_contrast }}` | `#0e0e14` | Highest-contrast detail on `icon_paper` (e.g. eyes, glyphs) |
 | `{{ icon_red }}` | `#f7768e` | Rare semantic alert accent |

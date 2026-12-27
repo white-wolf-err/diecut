@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" shape-rendering="crispEdges">
+  <title>Qt V4L2 video capture utility</title>
+  <desc>Retro video capture monitor with feet, screen, lens, and indicator dot in 32x32 Arcade pixel art.</desc>
+  <!-- A 32 by 32 grid of 15 unit pixels. Each color is one path of rectangles,
+       with a hairline stroke of its own so no seam shows between neighbors. -->
+  <path fill="{{ icon_main }}" stroke="{{ icon_main }}" d="M76 91h360v15h-360zM61 106h390v15h-390zM61 121h390v15h-390zM61 136h390v15h-390zM61 151h75v15h-75zM376 151h75v15h-75zM61 166h60v15h-60zM391 166h60v15h-60zM61 181h60v15h-60zM391 181h60v15h-60zM61 196h60v15h-60zM391 196h60v15h-60zM61 211h60v15h-60zM391 211h60v15h-60zM61 226h60v15h-60zM391 226h60v15h-60zM61 241h60v15h-60zM391 241h60v15h-60zM61 256h60v15h-60zM391 256h60v15h-60zM61 271h60v15h-60zM391 271h60v15h-60zM61 286h60v15h-60zM391 286h60v15h-60zM61 301h60v15h-60zM391 301h60v15h-60zM61 316h75v15h-75zM376 316h75v15h-75zM61 331h390v15h-390zM61 346h390v15h-390zM61 361h390v15h-390zM76 376h360v15h-360z"/>
+  <path fill="{{ icon_paper }}" stroke="{{ icon_paper }}" d="M136 151h240v15h-240zM121 166h210v15h-210zM361 166h30v15h-30zM121 181h210v15h-210zM361 181h30v15h-30zM121 196h105v15h-105zM286 196h105v15h-105zM121 211h90v15h-90zM301 211h90v15h-90zM121 226h90v15h-90zM301 226h90v15h-90zM121 241h90v15h-90zM301 241h90v15h-90zM121 256h90v15h-90zM301 256h90v15h-90zM121 271h105v15h-105zM286 271h105v15h-105zM121 286h270v15h-270zM121 301h270v15h-270zM136 316h240v15h-240z"/>
+  <path fill="{{ icon_body }}" stroke="{{ icon_body }}" d="M226 196h60v15h-60zM211 211h30v15h-30zM271 211h30v15h-30zM211 226h15v15h-15zM286 226h15v15h-15zM211 241h15v15h-15zM286 241h15v15h-15zM211 256h30v15h-30zM271 256h30v15h-30zM226 271h60v15h-60zM106 391h60v15h-60zM346 391h60v15h-60zM106 406h60v15h-60zM346 406h60v15h-60zM106 421h60v15h-60zM346 421h60v15h-60zM106 436h60v15h-60zM346 436h60v15h-60z"/>
+  <path fill="{{ icon_main_end }}" stroke="{{ icon_main_end }}" d="M241 211h30v15h-30zM226 226h60v15h-60zM226 241h60v15h-60zM241 256h30v15h-30z"/>
+  <path fill="{{ icon_mark }}" stroke="{{ icon_mark }}" d="M331 166h30v15h-30zM331 181h30v15h-30z"/>
+</svg>

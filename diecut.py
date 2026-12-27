@@ -122,7 +122,8 @@ def load_config(config_path: pathlib.Path | None) -> tuple[dict, dict[str, str]]
         bg, fg, acc = norm["background"], norm["foreground"], norm["accent"]
         mode = norm.get("mode", "dark").lower()
         if mode == "light":
-            paper = bg
+            # Offset paper slightly from pure light bg so outer paper shapes stay visible.
+            paper = _mix(bg, fg, 0.14)
             lb = norm.get("lighter_background", "")
             body = lb if HEX_RE.match(lb) and _dist(lb, bg) > 0.02 else _mix(bg, fg, 0.06)
             db = norm.get("dark_background", "")
@@ -239,7 +240,7 @@ def collect_sources(
     layers: list[tuple[str, pathlib.Path, str | None]] = []
     if include_generated:
         gen_root = ROOT / "generated" / variant
-        for ctx in ("apps", "places", "mimetypes", "devices"):
+        for ctx in ("apps", "places", "mimetypes", "devices", "emblems"):
             d = gen_root / ctx
             if d.is_dir():
                 layers.append((ctx, d, None))
@@ -256,7 +257,7 @@ def collect_sources(
         )
 
     layers.append(("apps", ROOT / "icons" / variant, "flat"))
-    for ctx in ("apps", "places", "mimetypes", "devices"):
+    for ctx in ("apps", "places", "mimetypes", "devices", "emblems"):
         d = ROOT / "icons" / variant / ctx
         if d.is_dir():
             layers.append((ctx, d, None))
@@ -319,6 +320,7 @@ def make_index_theme(theme_cfg: dict, contexts: list[str]) -> str:
         "places": "Places",
         "mimetypes": "MimeTypes",
         "devices": "Devices",
+        "emblems": "Emblems",
     }
     dirs = [f"scalable/{c}" for c in contexts]
     inherits = ",".join(theme_cfg.get("inherits", ["Papirus-Dark", "Adwaita", "hicolor"]))
@@ -331,10 +333,11 @@ def make_index_theme(theme_cfg: dict, contexts: list[str]) -> str:
         "",
     ]
     for c in contexts:
+        sz = "32" if c == "emblems" else "64"
         lines.extend(
             [
                 f"[scalable/{c}]",
-                "Size=64",
+                f"Size={sz}",
                 "MinSize=16",
                 "MaxSize=512",
                 "Type=Scalable",

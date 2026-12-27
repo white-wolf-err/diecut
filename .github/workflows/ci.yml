@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Lint templates
+        run: ./diecut.py lint --variant both
+
+      - name: Verify presets
+        run: |
+          for preset in presets/*.toml; do
+            echo "::group::$preset"
+            ./diecut.py --config "$preset" palette
+            echo "::endgroup::"
+          done
+
+      - name: Build both variants and check symlinks
+        run: |
+          ./diecut.py build --variant both --force
+          broken="$(find dist -xtype l)"
+          if [ -n "$broken" ]; then
+            echo "Broken symlinks found:"
+            echo "$broken"
+            exit 1
+          fi
+
+      - name: Verify Markdown internal links and anchors
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re, sys
+
+          ROOT = pathlib.Path(".")
+          MD_FILES = [
+              ROOT / "README.md",
+              ROOT / "docs/reference.md",
+              ROOT / "docs/guides.md",
+              ROOT / "DESIGN.md",
+              ROOT / "AGENTS.md",
+              ROOT / "adapters/README.md",
+              ROOT / "adapters/noctalia/README.md",
+              ROOT / "NOTICE.md",
+          ]
+
+          def slugify(h: str) -> str:
+              s = re.sub(r"`([^`]*)`", r"\1", h.strip()).lower()
+              return re.sub(r"[^\w\s-]", "", s).strip().replace(" ", "-")
+
+          anchors = {}
+          for p in MD_FILES:
+              ans, in_code = set(), False
+              for line in p.read_text(encoding="utf-8").splitlines():
+                  if line.strip().startswith("```"):
+                      in_code = not in_code
+                      continue
+                  if not in_code:
+                      m = re.match(r"^(#{1,6})\s+(.+?)\s*$", line)
+                      if m:
+                          ans.add(slugify(m.group(2)))
+              anchors[p.resolve()] = ans
+
+          errors = []
+          for p in MD_FILES:
+              clean = re.sub(r"```.*?```", "", p.read_text(encoding="utf-8"), flags=re.S)
+              for m in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", clean):
+                  href = m.group(1).strip()
+                  if href.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  if href.startswith("#"):
+                      target, frag = p.resolve(), href[1:]
+                  elif "#" in href:
+                      rel, frag = href.split("#", 1)
+                      target = (p.parent / rel).resolve()
+                  else:
+                      target, frag = (p.parent / href).resolve(), None
+                  if not target.exists():
+                      errors.append(f"MISSING {p}: {href}")
+                  elif frag is not None and frag not in anchors.get(target, set()):
+                      errors.append(f"BAD ANCHOR {p}: {href}")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"All internal links and anchors resolved across {len(MD_FILES)} files.")
+          EOF

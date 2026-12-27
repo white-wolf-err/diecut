@@ -7,6 +7,7 @@
 Recolor your entire desktop — apps, folders, and file types — from a single shell-agnostic TOML config.
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
+![CI](https://github.com/white-wolf-err/diecut/actions/workflows/ci.yml/badge.svg)
 ![Variants: Papercraft & Arcade 32x32](https://img.shields.io/badge/variants-Papercraft%20%C2%B7%20Arcade%2032%C3%9732-bb9af7.svg)
 ![Presets: 6](https://img.shields.io/badge/presets-6%20themes-7aa2f7.svg)
 ![Python: 3.11+](https://img.shields.io/badge/python-3.11%2B-8faef6.svg)
@@ -52,7 +53,7 @@ Every row below is rendered directly from [`presets/*.toml`](presets/) through [
 
 ![diecut Arcade 32x32 borderless across Tokyo Night, Catppuccin Mocha, Nord, Gruvbox Dark, Rosé Pine, and Catppuccin Latte](docs/assets/themes-arcade.png)
 
-> **Light-mode note:** In [`mode = "light"`](docs/reference.md#palette-derivation) (such as **Catppuccin Latte**), `icon_paper` maps to the light background color, so outer silhouettes filled with `icon_paper` (`Noctalia`, `mpv`, `Luciole`) blend softly on `#eff1f5`. Set an explicit `icon_paper` override in your TOML for higher contrast on light surfaces.
+> **Light-mode tip:** In [`mode = "light"`](docs/reference.md#palette-derivation) (such as **Catppuccin Latte**), `diecut.py` offsets `icon_paper` 14% from the light background so outer paper silhouettes (`Noctalia`, `mpv`, `Luciole`) stay crisp on light surfaces. Override `icon_paper` explicitly in your TOML to tune contrast further.
 
 ### Folders, custom home directories & file types
 
@@ -119,9 +120,9 @@ gsettings set org.gnome.desktop.interface icon-theme 'diecut-arcade'
 
 </details>
 
-### 4. Optional: expand to 6,100+ icons
+### 4. Optional: expand to 6,200+ icons
 
-This repository commits **39** handcrafted Papercraft and **30** handcrafted Arcade overrides. With a local Papirus `64x64` install, you can generate the full base set (**6,145** Papercraft / **6,154** Arcade SVGs plus **~5,500** symlinks) — follow [Generate the full Papirus and Arcade base sets](docs/guides.md#generate-the-full-papirus-and-arcade-base-sets).
+This repository commits **42** handcrafted Papercraft and **36** handcrafted Arcade overrides. With a local Papirus `64x64` (plus `32x32/emblems`) install, you can generate the full base set (**6,194** Papercraft / **6,203** Arcade SVGs plus **~5,540** symlinks across `apps`, `places`, `mimetypes`, `devices`, and `emblems`) — follow [Generate the full Papirus and Arcade base sets](docs/guides.md#generate-the-full-papirus-and-arcade-base-sets).
 
 ---
 
@@ -163,11 +164,11 @@ An **alias** is a symlink from an alternate icon name (such as `gnome-boxes` or 
 The **build cache** records a hash of the resolved palette, template sources, and manifest files in `dist/<theme>/.diecut-hash`. Re-running [`diecut.py build`](docs/reference.md#build) with unchanged inputs exits immediately as a no-op, keeping shell and wallpaper hooks fast.
 
 <details>
-<summary>Included handcrafted overrides (39 Papercraft · 30 Arcade)</summary>
+<summary>Included handcrafted overrides (42 Papercraft · 36 Arcade)</summary>
 
-- **Papercraft apps (30):** `Alacritty`, `applications-system`, `brave-origin`, `btop`, `cachy-update-blue`, `cachyos-pi`, `com.interversehq.qView`, `com.mitchellh.ghostty`, `com.system76.CosmicFiles`, `com.system76.CosmicScreenshot`, `com.system76.CosmicSettings`, `com.system76.CosmicTerm`, `com.system76.CosmicViewer`, `dev.edfloreshz.CosmicTweaks`, `dev.lemmy.swash`, `dev.noctalia.luciole`, `kitty`, `LimineSnapperSync`, `localsend`, `mpv`, `noctalia`, `nwg-look`, `opera-gx`, `org.cachyos.hello`, `org.cachyos.KernelManager`, `org.cachyos.scx-manager`, `org.gnome.Boxes`, `shelly`, `vkcube`, `vkcubepp`
+- **Papercraft apps (33):** `Alacritty`, `applications-system`, `brave-origin`, `btop`, `cachy-update-blue`, `cachyos-pi`, `com.interversehq.qView`, `com.mitchellh.ghostty`, `com.system76.CosmicFiles`, `com.system76.CosmicScreenshot`, `com.system76.CosmicSettings`, `com.system76.CosmicTerm`, `com.system76.CosmicViewer`, `dev.edfloreshz.CosmicTweaks`, `dev.lemmy.swash`, `dev.noctalia.luciole`, `kitty`, `LimineSnapperSync`, `localsend`, `mpv`, `noctalia`, `nwg-look`, `opera-gx`, `org.cachyos.hello`, `org.cachyos.KernelManager`, `org.cachyos.scx-manager`, `org.gnome.Boxes`, `org.mandara.studio`, `qt5ct`, `qt6ct`, `shelly`, `vkcube`, `vkcubepp`
 - **Papercraft places (7) & mimetypes (2):** `folder-academics`, `folder-backend`, `folder-brave`, `folder-config`, `folder-forge`, `folder-go`, `user-desktop`, `text-x-c++src`, `text-x-rust`
-- **Arcade apps (7):** `ark`, `btop`, `document-viewer`, `LimineSnapperSync`, `opera-gx`, `pulseeffects`, `vscode`
+- **Arcade apps (13):** `ark`, `btop`, `document-viewer`, `LimineSnapperSync`, `opera-gx`, `org.mandara.studio`, `pulseeffects`, `qt5ct`, `qt6ct`, `qvidcap`, `vim`, `virt-manager`, `vscode`
 - **Arcade places (16) & mimetypes (7):** `folder`, `folder-academics`, `folder-backend`, `folder-brave`, `folder-config`, `folder-documents`, `folder-download`, `folder-downloads`, `folder-forge`, `folder-git`, `folder-go`, `folder-pictures`, `folder-projects`, `folder-publicshare`, `folder-videos`, `user-desktop`, `application-json`, `application-pdf`, `application-x-iso`, `text-x-c++src`, `text-x-install`, `text-x-markdown`, `text-x-rust`
 
 </details>

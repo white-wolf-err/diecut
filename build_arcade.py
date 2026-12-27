@@ -195,11 +195,14 @@ def pixelize_template(
     alpha_thresh: float = 0.32,
     supersample: int = 4,
     outline_token: str = "icon_shadow",
+    pad: int = 0,
 ) -> str:
     """Convert one Papercraft .svg.tpl into a crisp grid x grid Arcade .svg.tpl."""
     sentinel_svg, active_tokens = prepare_sentinel_svg(tpl_text)
-    # Reserve 1px border on all sides for the crisp outline.
-    inner = grid - 2 if outline else grid
+    # Reserve 1px border on all sides for the crisp outline, plus optional inner pad
+    # (used on mimetypes so auto-converted sheets match hand-pixeled 26-cell height).
+    off = (1 if outline else 0) + pad
+    inner = grid - 2 * off
     render_px = inner * supersample
     raw = rasterize_pam(sentinel_svg, render_px, tmp, key)
     expected = render_px * render_px * 4
@@ -207,7 +210,6 @@ def pixelize_template(
         raise ValueError(f"{key}: expected {expected} RGBA bytes, got {len(raw)}")
 
     cells: list[list[str | None]] = [[None for _ in range(grid)] for _ in range(grid)]
-    off = 1 if outline else 0
 
     for gy in range(inner):
         for gx in range(inner):
@@ -249,6 +251,7 @@ def pixelize_template(
             alpha_thresh=0.08,
             supersample=supersample,
             outline_token=outline_token,
+            pad=pad,
         )
 
     if outline:
@@ -412,8 +415,9 @@ def _worker(args_tuple: tuple[str, str, str, int, bool, float, int]) -> tuple[st
         with tempfile.TemporaryDirectory() as td:
             tpl = src.read_text(encoding="utf-8")
             if ctx == "places" and (name.startswith("folder") or name.startswith("user-")):
-                # Upgrade folder emblem contrast from icon_ink -> icon_edge in Arcade.
+                # Keep folder emblem contrast aligned on icon_edge across both variants.
                 tpl = tpl.replace("{{ icon_ink }}", "{{ icon_edge }}")
+            pad = 1 if (ctx == "mimetypes" and not outline and grid == 32) else 0
             arc_tpl = pixelize_template(
                 tpl,
                 name,
@@ -423,6 +427,7 @@ def _worker(args_tuple: tuple[str, str, str, int, bool, float, int]) -> tuple[st
                 outline=outline,
                 alpha_thresh=alpha_thresh,
                 supersample=supersample,
+                pad=pad,
             )
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(arc_tpl, encoding="utf-8")
@@ -477,7 +482,7 @@ def main() -> int:
     parser.add_argument("--alpha-thresh", type=float, default=0.28)
     parser.add_argument("--supersample", type=int, default=4)
     parser.add_argument("--jobs", type=int, default=8)
-    parser.add_argument("--contexts", nargs="+", choices=["apps", "places", "mimetypes", "devices"])
+    parser.add_argument("--contexts", nargs="+", choices=["apps", "places", "mimetypes", "devices", "emblems"])
     args = parser.parse_args()
     if args.benchmark:
         return cmd_benchmark()

@@ -148,7 +148,7 @@ Freedesktop themes automatically match standard XDG folders (`Desktop`, `Documen
 2. Convert Papirus SVGs into `generated/papercraft/`.
 
    ```bash
-   ./convert_papirus.py --all --contexts apps places mimetypes devices
+   ./convert_papirus.py --all --contexts apps places mimetypes devices emblems
    ```
 
 3. Generate uniform borderless `32×32` Arcade templates from the finalized Papercraft stack.

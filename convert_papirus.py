@@ -307,14 +307,14 @@ def normalize_folder_template(root: ET.Element, src_name: str) -> bool:
         if tag == "rect" and el.get("x") == "4" and el.get("width") == "56" and float(el.get("height", "0") or 0) >= 24 and not el.get("opacity"):
             el.set("fill", "{{ icon_main_end }}")
             continue
-        # Any remaining emblem/glyph shapes on top of the front flap -> muted icon_ink (Option C)
+        # Any remaining emblem/glyph shapes on top of the front flap -> icon_edge (matches Arcade)
         if tag in SHAPE_TAGS or tag == "g":
             for node in el.iter():
                 if local_tag(node) in SHAPE_TAGS or local_tag(node) == "g":
                     if node.get("fill") not in (None, "none", "transparent") and node.get("fill") != "{{ icon_shadow }}":
-                        node.set("fill", "{{ icon_ink }}")
+                        node.set("fill", "{{ icon_edge }}")
                     if node.get("stroke") not in (None, "none", "transparent"):
-                        node.set("stroke", "{{ icon_ink }}")
+                        node.set("stroke", "{{ icon_edge }}")
                     if node.get("opacity"):
                         node.attrib.pop("opacity", None)
     return True
@@ -630,7 +630,7 @@ def cmd_all(contexts: list[str]) -> int:
         links = json.loads(MANIFEST_LINKS.read_text(encoding="utf-8"))
 
     for ctx in contexts:
-        src_dir = PAPIRUS / ctx
+        src_dir = (PAPIRUS.parent / "32x32" / "emblems") if ctx == "emblems" else (PAPIRUS / ctx)
         out_dir = GEN_DIR / ctx
         out_dir.mkdir(parents=True, exist_ok=True)
         ctx_links: dict[str, str] = {}
@@ -668,7 +668,7 @@ def main() -> int:
     g = parser.add_mutually_exclusive_group(required=True)
     g.add_argument("--pilot", action="store_true", help="Render Step 3 side-by-side comparison sheet")
     g.add_argument("--all", action="store_true", help="Convert full Papirus sets into generated/papercraft/")
-    parser.add_argument("--contexts", nargs="+", default=["apps"], choices=["apps", "places", "mimetypes", "devices"])
+    parser.add_argument("--contexts", nargs="+", default=["apps"], choices=["apps", "places", "mimetypes", "devices", "emblems"])
     args = parser.parse_args()
     if args.pilot:
         return cmd_pilot()

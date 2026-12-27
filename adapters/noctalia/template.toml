@@ -1,0 +1,8 @@
+[catalog.diecut]
+name = "diecut Icons"
+category = "system"
+
+[templates.diecut]
+input_path = "diecut.toml.tmpl"
+output_path = "~/.config/diecut/diecut.toml"
+post_hook = "bash '{{ config_dir }}/apply.sh'"

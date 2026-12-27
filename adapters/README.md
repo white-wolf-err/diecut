@@ -11,3 +11,7 @@ After writing the file, invoke [`diecut.py build`](../docs/reference.md#build):
 ```
 
 Unchanged palettes and templates hit the [build cache](../README.md#build-cache) and exit immediately. For step-by-step hook setup, see [Integrate a shell or wallpaper hook](../docs/guides.md#integrate-a-shell-or-wallpaper-hook).
+
+## Available adapters
+
+- [Noctalia v5](noctalia/README.md) — ready-to-use `diecut.toml.tmpl`, `template.toml`, and `apply.sh`.

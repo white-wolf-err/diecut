@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" shape-rendering="crispEdges">
+  <title>Qt5 Settings</title>
+  <desc>Qt5 Settings theme window with a crisp 5 badge in 32x32 borderless Arcade pixel art.</desc>
+  <!-- A 32 by 32 grid of 15 unit pixels. Each color is one path of rectangles,
+       with a hairline stroke of its own so no seam shows between neighbors. -->
+  <path fill="{{ icon_main }}" stroke="{{ icon_main }}" d="M61 76h330v15h-330zM46 91h360v15h-360zM46 106h30v15h-30zM106 106h300v15h-300zM46 121h30v15h-30zM106 121h300v15h-300zM46 136h360v15h-360zM46 151h360v15h-360zM46 166h30v15h-30zM106 166h60v15h-60zM331 166h75v15h-75zM46 181h30v15h-30zM106 181h60v15h-60zM331 181h75v15h-75zM46 196h120v15h-120zM331 196h75v15h-75zM46 211h120v15h-120zM331 211h75v15h-75zM46 226h30v15h-30zM106 226h60v15h-60zM331 226h75v15h-75zM46 241h30v15h-30zM106 241h60v15h-60zM331 241h75v15h-75zM46 256h120v15h-120zM331 256h15v15h-15zM46 271h120v15h-120zM46 286h30v15h-30zM106 286h60v15h-60zM46 301h30v15h-30zM106 301h180v15h-180zM46 316h240v15h-240zM46 331h225v15h-225z"/>
+  <path fill="{{ icon_body }}" stroke="{{ icon_body }}" d="M166 166h165v15h-165zM166 181h165v15h-165zM46 346h225v15h-225zM46 361h225v15h-225zM61 376h210v15h-210z"/>
+  <path fill="{{ icon_paper }}" stroke="{{ icon_paper }}" d="M76 106h30v15h-30zM76 121h30v15h-30zM76 166h30v15h-30zM76 181h30v15h-30zM166 196h165v15h-165zM166 211h165v15h-165zM76 226h30v15h-30zM166 226h165v15h-165zM76 241h30v15h-30zM166 241h165v15h-165zM166 256h165v15h-165zM166 271h150v15h-150zM76 286h30v15h-30zM166 286h135v15h-135zM76 301h30v15h-30z"/>
+  <path fill="{{ icon_paper }}" stroke="{{ icon_paper }}" d="M346 256h60v15h-60zM316 271h120v15h-120zM301 286h150v15h-150zM286 301h45v15h-45zM406 301h60v15h-60zM286 316h45v15h-45zM346 316h120v15h-120zM271 331h60v15h-60zM391 331h90v15h-90zM271 346h120v15h-120zM406 346h75v15h-75zM271 361h120v15h-120zM406 361h75v15h-75zM271 376h60v15h-60zM346 376h45v15h-45zM406 376h75v15h-75zM286 391h60v15h-60zM391 391h75v15h-75zM286 406h180v15h-180zM301 421h150v15h-150zM316 436h120v15h-120zM346 451h60v15h-60z"/>
+  <path fill="{{ icon_contrast }}" stroke="{{ icon_contrast }}" d="M331 301h75v15h-75zM331 316h15v15h-15zM331 331h60v15h-60zM391 346h15v15h-15zM391 361h15v15h-15zM331 376h15v15h-15zM391 376h15v15h-15zM346 391h45v15h-45z"/>
+</svg>

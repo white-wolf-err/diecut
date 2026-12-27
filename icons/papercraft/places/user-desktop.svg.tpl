@@ -7,9 +7,9 @@
   <rect width="48" height="22" x="8" y="16" rx="2.8" ry="2.8" fill="{{ icon_paper }}"/>
   <rect width="56" height="36" x="4" y="21" rx="2.8" ry="2.8" fill="{{ icon_main_end }}"/>
   <!-- Crisp monitor screen outline + stand -->
-  <path fill-rule="evenodd" fill="{{ icon_ink }}"
+  <path fill-rule="evenodd" fill="{{ icon_edge }}"
         d="M 23.2,30 H 40.8 A 2.2,2.2 0 0 1 43,32.2 V 42.3 A 2.2,2.2 0 0 1 40.8,44.5 H 23.2 A 2.2,2.2 0 0 1 21,42.3 V 32.2 A 2.2,2.2 0 0 1 23.2,30 Z
            M 23.4,32.4 V 42.1 H 40.6 V 32.4 Z"/>
-  <rect x="30.2" y="44.2" width="3.6" height="2.4" fill="{{ icon_ink }}"/>
-  <rect x="26.8" y="46.2" width="10.4" height="2.2" rx="1.1" fill="{{ icon_ink }}"/>
+  <rect x="30.2" y="44.2" width="3.6" height="2.4" fill="{{ icon_edge }}"/>
+  <rect x="26.8" y="46.2" width="10.4" height="2.2" rx="1.1" fill="{{ icon_edge }}"/>
 </svg>
