@@ -1,19 +1,87 @@
+<div align="center">
+
 # diecut
 
-Dynamic **Papercraft** and **Arcade (32×32 borderless)** Linux icon themes rendered from one shell-agnostic palette file. Swap your desktop colors once, rebuild both themes in place, and keep every app, folder, and file icon cohesive.
+**Dynamic Papercraft & borderless 32×32 Arcade Linux icon themes — driven by one palette file.**
+
+Recolor your entire desktop — apps, folders, and file types — from a single shell-agnostic TOML config.
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
+![Variants: Papercraft & Arcade 32x32](https://img.shields.io/badge/variants-Papercraft%20%C2%B7%20Arcade%2032%C3%9732-bb9af7.svg)
+![Presets: 6](https://img.shields.io/badge/presets-6%20themes-7aa2f7.svg)
+![Python: 3.11+](https://img.shields.io/badge/python-3.11%2B-8faef6.svg)
+
+**[Gallery](#gallery)** · **[Presets](#presets)** · **[Quick start](#quick-start)** · **[How it works](#how-it-works)** · **[Docs](#documentation)**
+
+<br>
 
 ![diecut Papercraft and Arcade across Tokyo Night, Catppuccin Mocha, Nord, Gruvbox Dark, Rosé Pine, and Catppuccin Latte](docs/assets/hero-themes.png)
 
-- One `.svg.tpl` template set drives every palette — no forked icon packs per colorscheme.
-- Two matching variants: layered **Papercraft** (`512×512`) and crisp **Arcade** (`32×32` borderless pixel art).
-- Shell-agnostic by design: works with any desktop, launcher, or wallpaper generator that can write TOML.
-- Zero external Python dependencies (Python 3.11+ stdlib); `rsvg-convert` and `gtk-update-icon-cache` are used for conversion and caching.
+</div>
+
+---
+
+## Why diecut?
+
+Static icon packs hardcode hex colors across thousands of SVGs. Switching colorschemes means hunting for another pack with different silhouettes and missing apps. `diecut` separates **geometry** from **color** once.
+
+| Capability | What it gives you |
+| :--- | :--- |
+| **One template, any palette** | Every `.svg.tpl` uses 11 semantic `{{ icon_* }}` tokens — recolor every icon from one TOML file. |
+| **Two matching variants** | **Papercraft** (`512×512` layered flat SVG with hard shadows) and **Arcade** (borderless `32×32` pixel art). |
+| **Faithful silhouettes** | Handcrafted overrides follow each app's real upstream logo with bare marks — no arbitrary boxed tiles. |
+| **Zero Python deps** | Pure Python 3.11+ stdlib; uses `rsvg-convert` and `gtk-update-icon-cache` for rendering and caching. |
+| **Shell-agnostic hooks** | Works with Noctalia, Matugen, Wallust, Pywal, or any script that writes TOML; unchanged builds exit immediately via hash cache. |
+| **Cross-context symlinks** | Preserves links like `application-zip -> ../apps/ark.svg` without falling back to mismatched themes. |
+
+---
+
+## Gallery
+
+### Two matching variants, one palette
+
+![Close-up comparison of diecut Papercraft (512x512 layered SVG) and Arcade (32x32 borderless pixel art) in Tokyo Night](docs/assets/papercraft-vs-arcade.png)
+
+### Papercraft across 6 themes
+
+Every row below is rendered directly from [`presets/*.toml`](presets/) through [`diecut.py`](docs/reference.md#diecutpy) using the same `.svg.tpl` sources.
+
+![diecut Papercraft across Tokyo Night, Catppuccin Mocha, Nord, Gruvbox Dark, Rosé Pine, and Catppuccin Latte](docs/assets/themes-papercraft.png)
+
+### Arcade (32×32 borderless) across 6 themes
+
+![diecut Arcade 32x32 borderless across Tokyo Night, Catppuccin Mocha, Nord, Gruvbox Dark, Rosé Pine, and Catppuccin Latte](docs/assets/themes-arcade.png)
+
+> **Light-mode note:** In [`mode = "light"`](docs/reference.md#palette-derivation) (such as **Catppuccin Latte**), `icon_paper` maps to the light background color, so outer silhouettes filled with `icon_paper` (`Noctalia`, `mpv`, `Luciole`) blend softly on `#eff1f5`. Set an explicit `icon_paper` override in your TOML for higher contrast on light surfaces.
+
+### Folders, custom home directories & file types
+
+![Folders, custom home directories, and file types in Tokyo Night for Papercraft and Arcade](docs/assets/folder-file-showcase.png)
+
+---
+
+## Presets
+
+Switch to any built-in preset with [`--config`](docs/reference.md#global-options). Add `--include-generated` after generating the full Papirus base set.
+
+| Preset | Mode | Primary (`icon_main`) | Accent (`icon_mark`) | Surface (`icon_body`) | File |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Tokyo Night** *(default)* | Dark | `#7aa2f7` | `#bb9af7` | `#1a1b26` | [`tokyo-night.toml`](presets/tokyo-night.toml) |
+| **Catppuccin Mocha** | Dark | `#89b4fa` | `#cba6f7` | `#1e1e2e` | [`catppuccin-mocha.toml`](presets/catppuccin-mocha.toml) |
+| **Nord** | Dark | `#88c0d0` | `#b48ead` | `#2e3440` | [`nord.toml`](presets/nord.toml) |
+| **Gruvbox Dark** | Dark | `#83a598` | `#d3869b` | `#282828` | [`gruvbox-dark.toml`](presets/gruvbox-dark.toml) |
+| **Rosé Pine** | Dark | `#c4a7e7` | `#ebbcba` | `#191724` | [`rose-pine.toml`](presets/rose-pine.toml) |
+| **Catppuccin Latte** | Light | `#1e66f5` | `#8839ef` | `#e6e9ef` | [`catppuccin-latte.toml`](presets/catppuccin-latte.toml) |
+
+```bash
+./diecut.py --config presets/nord.toml build --variant both --cache
+```
 
 ---
 
 ## Quick start
 
-Clone the repository and build the included handcrafted icons with the default Tokyo Night palette.
+### 1. Clone, lint, and build
 
 ```bash
 git clone https://github.com/white-wolf-err/diecut.git
@@ -22,7 +90,7 @@ cd diecut
 ./diecut.py build --variant both --cache
 ```
 
-Symlink the compiled themes into your user icon directory.
+### 2. Link into `~/.local/share/icons`
 
 ```bash
 mkdir -p ~/.local/share/icons
@@ -30,43 +98,40 @@ ln -sfn "$PWD/dist/diecut-papercraft" ~/.local/share/icons/diecut-papercraft
 ln -sfn "$PWD/dist/diecut-arcade" ~/.local/share/icons/diecut-arcade
 ```
 
-Switch to any shipped preset with [`--config`](docs/reference.md#global-options).
+### 3. Activate the theme
+
+Select `diecut-papercraft` or `diecut-arcade` in your desktop settings.
+
+<details>
+<summary>Common GTK, Qt, and KDE config paths</summary>
 
 ```bash
-./diecut.py --config presets/catppuccin-mocha.toml build --variant both --cache
+# GNOME / GTK / libadwaita
+gsettings set org.gnome.desktop.interface icon-theme 'diecut-arcade'
 ```
 
-Apply `diecut-papercraft` or `diecut-arcade` in your GTK, Qt, KDE, or shell icon-theme setting. To expand coverage from ~60 handcrafted icons to **6,100+ icons** from a local Papirus install, follow [Generate the full Papirus and Arcade base sets](docs/guides.md#generate-the-full-papirus-and-arcade-base-sets).
+- `~/.config/gtk-3.0/settings.ini` → `gtk-icon-theme-name=diecut-arcade`
+- `~/.config/gtk-4.0/settings.ini` → `gtk-icon-theme-name=diecut-arcade`
+- `~/.config/qt5ct/qt5ct.conf` / `~/.config/qt6ct/qt6ct.conf` → `icon_theme=diecut-arcade`
+- `~/.config/kdeglobals` (`[Icons]`) → `Theme=diecut-arcade`
 
----
+*(Swap `diecut-arcade` for `diecut-papercraft` to switch variants.)*
 
-## Theme gallery
+</details>
 
-Every image below is rendered directly from [`presets/*.toml`](presets/) through [`diecut.py`](docs/reference.md#diecutpy) using the same `.svg.tpl` sources.
+### 4. Optional: expand to 6,100+ icons
 
-### Papercraft across 6 themes
-
-![diecut Papercraft across Tokyo Night, Catppuccin Mocha, Nord, Gruvbox Dark, Rosé Pine, and Catppuccin Latte](docs/assets/themes-papercraft.png)
-
-### Arcade (32×32 borderless) across 6 themes
-
-![diecut Arcade 32x32 borderless across Tokyo Night, Catppuccin Mocha, Nord, Gruvbox Dark, Rosé Pine, and Catppuccin Latte](docs/assets/themes-arcade.png)
-
-> Light-theme note: in [`mode = "light"`](docs/reference.md#palette-derivation) (such as **Catppuccin Latte**), `icon_paper` maps to the light background color, so outer shapes filled with `icon_paper` (`Noctalia`, `mpv`, `Luciole`) sit quietly against pure `#eff1f5`. Set an explicit `icon_paper` override in your TOML if you want stronger outer contrast on light surfaces.
-
-### Folders, custom home directories & file types
-
-![Folders, custom home directories, and file types in Tokyo Night for Papercraft and Arcade](docs/assets/folder-file-showcase.png)
+This repository commits **39** handcrafted Papercraft and **30** handcrafted Arcade overrides. With a local Papirus `64x64` install, you can generate the full base set (**6,145** Papercraft / **6,154** Arcade SVGs plus **~5,500** symlinks) — follow [Generate the full Papirus and Arcade base sets](docs/guides.md#generate-the-full-papirus-and-arcade-base-sets).
 
 ---
 
 ## How it works
 
-Static icon packs hardcode hex colors inside thousands of SVGs. Changing from Tokyo Night to Nord forces you to install a different theme with inconsistent app coverage. `diecut` solves this with six concepts, introduced in the order they build on one another.
+`diecut` is built from six concepts, ordered so each one builds only on the ones before it.
 
 ### Template
 
-A **template** is an SVG file ending in `.svg.tpl` that replaces theme colors with 11 named `{{ icon_* }}` placeholders called **tokens**. One template represents one icon across every colorscheme. See [Color token contract](docs/reference.md#color-tokens) for the full list of token names and roles.
+A **template** is an SVG file ending in `.svg.tpl` that replaces theme colors with 11 named `{{ icon_* }}` placeholders called **tokens**. One template represents one icon across every colorscheme. See [Color tokens](docs/reference.md#color-tokens) for the full list.
 
 ### Palette
 
@@ -79,7 +144,7 @@ A **variant** is a visual style compiled from templates into its own Freedesktop
 - **`papercraft`** → `dist/diecut-papercraft/` (`512×512` layered geometry with flat hard drop shadows).
 - **`arcade`** → `dist/diecut-arcade/` (`32×32` borderless pixel art on a `15`-unit grid, with optional 1px `--outline`).
 
-Both variants share the same token names and palette file. See [DESIGN.md](DESIGN.md) for the exact geometry and style rules.
+Both variants share the same token names and palette file. See [DESIGN.md](DESIGN.md) for exact geometry and style rules.
 
 ### Source layer
 
@@ -95,12 +160,22 @@ An **alias** is a symlink from an alternate icon name (such as `gnome-boxes` or 
 
 ### Build cache
 
-The **build cache** records a hash of the resolved palette, template sources, and manifest files in `dist/<theme>/.diecut-hash`. Re-running [`diecut.py build`](docs/reference.md#build) with unchanged inputs exits immediately as a no-op, making shell or wallpaper hooks fast.
+The **build cache** records a hash of the resolved palette, template sources, and manifest files in `dist/<theme>/.diecut-hash`. Re-running [`diecut.py build`](docs/reference.md#build) with unchanged inputs exits immediately as a no-op, keeping shell and wallpaper hooks fast.
 
 <details>
-<summary>Why the full generated set is git-ignored</summary>
+<summary>Included handcrafted overrides (39 Papercraft · 30 Arcade)</summary>
 
-`generated/` contains 12,000+ auto-converted templates (~54 MB) derived from locally installed Papirus icons and upstream reference clones. Keeping `generated/`, `reference/`, and `dist/` out of Git keeps history small, diffs readable, and licensing clean. Run [Generate the full Papirus and Arcade base sets](docs/guides.md#generate-the-full-papirus-and-arcade-base-sets) once on any machine where you want all 6,100+ icons.
+- **Papercraft apps (30):** `Alacritty`, `applications-system`, `brave-origin`, `btop`, `cachy-update-blue`, `cachyos-pi`, `com.interversehq.qView`, `com.mitchellh.ghostty`, `com.system76.CosmicFiles`, `com.system76.CosmicScreenshot`, `com.system76.CosmicSettings`, `com.system76.CosmicTerm`, `com.system76.CosmicViewer`, `dev.edfloreshz.CosmicTweaks`, `dev.lemmy.swash`, `dev.noctalia.luciole`, `kitty`, `LimineSnapperSync`, `localsend`, `mpv`, `noctalia`, `nwg-look`, `opera-gx`, `org.cachyos.hello`, `org.cachyos.KernelManager`, `org.cachyos.scx-manager`, `org.gnome.Boxes`, `shelly`, `vkcube`, `vkcubepp`
+- **Papercraft places (7) & mimetypes (2):** `folder-academics`, `folder-backend`, `folder-brave`, `folder-config`, `folder-forge`, `folder-go`, `user-desktop`, `text-x-c++src`, `text-x-rust`
+- **Arcade apps (7):** `ark`, `btop`, `document-viewer`, `LimineSnapperSync`, `opera-gx`, `pulseeffects`, `vscode`
+- **Arcade places (16) & mimetypes (7):** `folder`, `folder-academics`, `folder-backend`, `folder-brave`, `folder-config`, `folder-documents`, `folder-download`, `folder-downloads`, `folder-forge`, `folder-git`, `folder-go`, `folder-pictures`, `folder-projects`, `folder-publicshare`, `folder-videos`, `user-desktop`, `application-json`, `application-pdf`, `application-x-iso`, `text-x-c++src`, `text-x-install`, `text-x-markdown`, `text-x-rust`
+
+</details>
+
+<details>
+<summary>Why generated icons and upstream clones are git-ignored</summary>
+
+`generated/` holds 12,000+ auto-converted templates (~54 MB) derived from locally installed Papirus icons and upstream reference clones. Keeping `generated/`, `reference/`, and `dist/` out of Git keeps repository history tiny, diffs readable, and third-party licensing clean. Run [Generate the full Papirus and Arcade base sets](docs/guides.md#generate-the-full-papirus-and-arcade-base-sets) once on any machine where you want all 6,100+ icons.
 
 </details>
 
@@ -110,14 +185,14 @@ The **build cache** records a hash of the resolved palette, template sources, an
 
 | Document | Purpose |
 | :--- | :--- |
-| [docs/guides.md](docs/guides.md) | Step-by-step tasks: switch presets, write a custom palette, add an icon, assign folder icons, generate the full Papirus base, wire a shell hook |
+| [docs/guides.md](docs/guides.md) | Step-by-step tasks: switch presets, write a custom palette, add an icon, assign folder icons, generate the Papirus base, wire a shell hook |
 | [docs/reference.md](docs/reference.md) | Exact CLI reference, `diecut.toml` schema, all 11 tokens, derivation rules, and manifest formats |
 | [DESIGN.md](DESIGN.md) | Art-direction and SVG geometry specification for Papercraft and Arcade |
-| [adapters/README.md](adapters/README.md) | Shell-agnostic adapter contract for wallpaper/theme hooks |
+| [adapters/README.md](adapters/README.md) | Shell-agnostic adapter contract for wallpaper and theme hooks |
 | [AGENTS.md](AGENTS.md) | Concise workflow and verification rules for coding agents working in this repo |
 
 ---
 
 ## License & credits
 
-Licensed under **GPL-3.0-or-later** — see [LICENSE](LICENSE). Third-party attributions (including `omacom/omarchy` under the MIT License, `PapirusDevelopmentTeam/papirus-icon-theme` under GPL-3.0, and application trademark notices) live in [NOTICE.md](NOTICE.md).
+Licensed under **GPL-3.0-or-later** — see [LICENSE](LICENSE). Third-party attributions (`omacom/omarchy` under MIT, `PapirusDevelopmentTeam/papirus-icon-theme` under GPL-3.0, and application trademark notices) live in [NOTICE.md](NOTICE.md).
