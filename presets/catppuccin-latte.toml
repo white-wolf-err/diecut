@@ -1,0 +1,21 @@
+# Catppuccin Latte (light)
+# Official hex codes: https://catppuccin.com/palette
+
+[theme]
+name = "diecut-papercraft"
+display_name = "diecut Papercraft"
+comment = "Dynamic Papercraft-style icon theme (Catppuccin Latte)"
+inherits = ["Papirus-Light", "Papirus", "Adwaita", "hicolor"]
+
+[palette]
+mode = "light"
+background = "#eff1f5"
+lighter_background = "#e6e9ef"
+dark_background = "#ccd0da"
+foreground = "#4c4f69"
+dark_foreground = "#6c6f85"
+muted = "#9ca0b0"
+accent = "#1e66f5"
+magenta = "#8839ef"
+red = "#d20f39"
+orange = "#fe640b"

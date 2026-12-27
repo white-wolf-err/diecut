@@ -1,0 +1,180 @@
+# Reference
+
+One entry per CLI command, configuration section, color token, and manifest file. For concepts and reading order, start at [How it works](../README.md#how-it-works).
+
+---
+
+## `diecut.py`
+
+Main CLI for inspecting [palettes](../README.md#palette), validating [templates](../README.md#template), and compiling Freedesktop icon themes.
+
+### Global options
+
+| Option | Default | Effect |
+| :--- | :--- | :--- |
+| `--config PATH` | `$XDG_CONFIG_HOME/diecut/diecut.toml`, then `./diecut.toml`, then built-in Tokyo Night | Loads a specific TOML palette and theme config. |
+
+### `palette`
+
+Prints the resolved 11-token [palette](../README.md#palette) after applying derivation rules and direct `icon_*` overrides. Concept: [Palette](../README.md#palette).
+
+```bash
+./diecut.py [--config PATH] palette
+```
+
+### `lint`
+
+Validates `.svg.tpl` files for well-formed XML, unknown placeholders, and hardcoded hex color literals. Concept: [Template](../README.md#template).
+
+```bash
+./diecut.py lint [--variant {papercraft,arcade,both}] [--include-generated]
+```
+
+| Flag | Default | Effect |
+| :--- | :--- | :--- |
+| `--variant` | `papercraft` | Selects `papercraft`, `arcade`, or `both`. |
+| `--include-generated` | off | Includes templates under `generated/<variant>/`. |
+
+### `build`
+
+Renders templates and [alias](../README.md#alias) symlinks into `dist/diecut-<variant>/`, writes `index.theme`, and updates the [build cache](../README.md#build-cache). Concept: [Variant](../README.md#variant).
+
+```bash
+./diecut.py [--config PATH] build \
+  [--variant {papercraft,arcade,both}] \
+  [--output PATH] \
+  [--force] \
+  [--include-generated] \
+  [--cache]
+```
+
+| Flag | Default | Effect |
+| :--- | :--- | :--- |
+| `--variant` | `papercraft` | Builds `papercraft`, `arcade`, or `both`. |
+| `--output PATH` | `dist/diecut-<variant>` | Overrides the output directory (single-variant builds). |
+| `--force` | off | Ignores the [build cache](../README.md#build-cache) hash and rebuilds. |
+| `--include-generated` | off | Adds `generated/<variant>/` as the lowest [source layer](../README.md#source-layer). |
+| `--cache` | off | Runs `gtk-update-icon-cache` on each built theme. |
+
+---
+
+## `convert_papirus.py`
+
+Converts a local Papirus `64x64` icon set (`~/.local/share/icons/Papirus/64x64`) into `generated/papercraft/` templates and regenerates [`manifests/papirus-links.json`](#papirus-links). Concept: [Source layer](../README.md#source-layer).
+
+```bash
+./convert_papirus.py (--pilot | --all) \
+  [--contexts {apps,places,mimetypes,devices} ...]
+```
+
+| Flag | Default | Effect |
+| :--- | :--- | :--- |
+| `--pilot` | required (or `--all`) | Renders a side-by-side conversion check sheet. |
+| `--all` | required (or `--pilot`) | Converts all matching Papirus icons into `generated/papercraft/`. |
+| `--contexts` | all 4 | Limits conversion to selected contexts (`apps`, `places`, `mimetypes`, `devices`). |
+
+---
+
+## `build_arcade.py`
+
+Converts finalized Papercraft templates into uniform pixel-art templates under `generated/arcade/` using sentinel-color majority-vote downsampling. Concept: [Variant](../README.md#variant) and [DESIGN.md](../DESIGN.md#3-arcade-style-spec).
+
+```bash
+./build_arcade.py (--benchmark | --all) \
+  [--grid {16,20,24,28,32}] \
+  [--outline] \
+  [--alpha-thresh FLOAT] \
+  [--supersample INT] \
+  [--jobs INT] \
+  [--contexts {apps,places,mimetypes,devices} ...]
+```
+
+| Flag | Default | Effect |
+| :--- | :--- | :--- |
+| `--benchmark` | required (or `--all`) | Renders a grid-size comparison sheet on sample icons. |
+| `--all` | required (or `--benchmark`) | Converts the Papercraft source stack into `generated/arcade/`. |
+| `--grid` | `32` | Pixel grid resolution (`16`, `20`, `24`, `28`, or `32`). |
+| `--outline` | off | Adds a 1px `icon_shadow` outer border (default is borderless). |
+| `--no-outline` | — | Deprecated alias; borderless is now the default. |
+| `--alpha-thresh` | see source | Alpha coverage cutoff for cell occupancy. |
+| `--supersample` | see source | Supersampling multiplier before majority-vote pooling. |
+| `--jobs` | CPU count | Parallel worker processes. |
+| `--contexts` | all 4 | Limits generation to selected contexts (`apps`, `places`, `mimetypes`, `devices`). |
+
+---
+
+## `tag_git_folders.py`
+
+Tags directories containing `git` as a separated word token (`(?:^|[\s_\-.])git(?:$|[\s_\-.])`, case-insensitive) with `Icon=folder-git` in both `.directory` and GVfs `metadata::custom-icon-name`. Concept: [Alias](../README.md#alias) (Freedesktop themes cannot wildcard-match folder names).
+
+```bash
+./tag_git_folders.py [root] [--max-depth N] [--dry-run]
+```
+
+| Argument / Flag | Default | Effect |
+| :--- | :--- | :--- |
+| `root` | `~` | Root directory to scan. |
+| `--max-depth N` | see source | Maximum directory depth to traverse. |
+| `--dry-run` | off | Prints matching folders without modifying `.directory` or GVfs metadata. |
+
+---
+
+## `diecut.toml`
+
+Configuration file read by [`diecut.py`](#diecutpy) in lookup order: `--config PATH`, `$XDG_CONFIG_HOME/diecut/diecut.toml`, `./diecut.toml`, then built-in Tokyo Night defaults. Concept: [Palette](../README.md#palette).
+
+### `[theme]`
+
+| Key | Default | Role |
+| :--- | :--- | :--- |
+| `name` | `"diecut-papercraft"` | Internal directory/theme name (`arcade` derives `diecut-arcade`). |
+| `display_name` | `"diecut Papercraft"` | `Name=` field written to `index.theme`. |
+| `comment` | `"Dynamic Papercraft-style icon theme rendered from diecut.toml"` | `Comment=` field written to `index.theme`. |
+| `inherits` | `["Papirus-Dark", "Adwaita", "hicolor"]` | Fallback icon themes listed in `Inherits=`. |
+
+### `[palette]`
+
+Accepts either explicit `icon_*` keys (highest priority), base semantic keys (`background`, `foreground`, `accent`, plus optional `mode`, `bright_foreground`, `dark_foreground`, `darker_background`, `lighter_background`, `dark_background`, `muted`, `blue`, `magenta`, `bright_magenta`, `yellow`, `bright_yellow`, `green`, `red`, `orange`), or both. Ready-made examples live in [`presets/`](../presets/).
+
+#### Palette derivation
+
+When `background`, `foreground`, and `accent` are present, [`load_config`](../diecut.py) derives missing `icon_*` tokens as follows (any explicit `icon_*` key overrides the derived value):
+
+- **`mode = "dark"` (default):** `icon_paper` uses `bright_foreground` (or `foreground`); `icon_body` uses `background`; `icon_shadow` uses `darker_background` (or `mix(bg, #000000, 0.5)`); `icon_contrast` equals `icon_shadow`.
+- **`mode = "light"`:** `icon_paper` uses `background`; `icon_body` uses `lighter_background` (or `mix(bg, fg, 0.06)`); `icon_shadow` mixes `dark_background` toward `foreground`; `icon_contrast` equals `foreground`.
+- **`icon_main_end`:** `mix(icon_main, icon_paper, 0.3)`.
+- **`icon_mark`:** first qualifying magenta (hue 245–290°), else warm yellow/green/orange (hue 30–55°) separated from `icon_main` by ≥ 25°, else `icon_main` rotated +40°.
+- **`icon_edge`:** `muted` when contrast thresholds pass, else `mix(icon_body, fg, 0.25)`.
+- **`icon_ink`:** `dark_foreground` when distinct from `icon_paper`, else `mix(icon_paper, icon_body, 0.55)`.
+
+---
+
+## Color tokens
+
+Every [template](../README.md#template) uses only these 11 placeholders. Tokyo Night defaults shown below match [`presets/tokyo-night.toml`](../presets/tokyo-night.toml) and [`diecut.toml`](../diecut.toml). Concept: [Template](../README.md#template).
+
+| Token | Default | Role |
+| :--- | :--- | :--- |
+| `{{ icon_main }}` | `#7aa2f7` | Primary silhouette and gradient start |
+| `{{ icon_main_end }}` | `#8faef6` | Gradient end and lighter primary surface |
+| `{{ icon_mark }}` | `#bb9af7` | Secondary focal accent (crescents, badges, cursors) |
+| `{{ icon_paper }}` | `#c0caf5` | Bright cutout, document face, or label layer |
+| `{{ icon_body }}` | `#1a1b26` | App window, card, or dark container fill |
+| `{{ icon_edge }}` | `#414868` | Hairline container border and subtle Arcade folder emblem |
+| `{{ icon_ink }}` | `#565f89` | Muted lines, inactive bars, and subtle Papercraft folder emblem |
+| `{{ icon_shadow }}` | `#0e0e14` | Flat hard drop shadow (Papercraft) or optional outline (Arcade) |
+| `{{ icon_contrast }}` | `#0e0e14` | Highest-contrast detail on `icon_paper` (e.g. eyes, glyphs) |
+| `{{ icon_red }}` | `#f7768e` | Rare semantic alert accent |
+| `{{ icon_orange }}` | `#eb927b` | Rare semantic warm accent |
+
+---
+
+## Manifests
+
+### `aliases`
+
+[`manifests/aliases.toml`](../manifests/aliases.toml) holds hand-curated [alias](../README.md#alias) symlinks grouped by context (`[apps]`, `[places]`, `[mimetypes]`, `[devices]`). Omit `.svg.tpl` on both sides; cross-context targets use `"<context>/<name>"`.
+
+### `papirus-links`
+
+[`manifests/papirus-links.json`](../manifests/papirus-links.json) stores symlink mappings extracted from Papirus `64x64` by [`convert_papirus.py`](#convert_papiruspy), including cross-context links such as `application-zip -> ../apps/ark`.

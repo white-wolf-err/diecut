@@ -1,0 +1,22 @@
+# Nord (dark)
+# Official hex codes: https://www.nordtheme.com/docs/colors-and-palettes
+
+[theme]
+name = "diecut-papercraft"
+display_name = "diecut Papercraft"
+comment = "Dynamic Papercraft-style icon theme (Nord)"
+inherits = ["Papirus-Dark", "Adwaita", "hicolor"]
+
+[palette]
+mode = "dark"
+background = "#2e3440"
+darker_background = "#212630"
+foreground = "#d8dee9"
+bright_foreground = "#eceff4"
+dark_foreground = "#616e88"
+muted = "#4c566a"
+accent = "#88c0d0"
+magenta = "#b48ead"
+red = "#bf616a"
+orange = "#d08770"
+icon_mark = "#b48ead"

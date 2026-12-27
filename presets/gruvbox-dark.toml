@@ -1,0 +1,22 @@
+# Gruvbox Dark
+# Official hex codes: https://github.com/morhetz/gruvbox
+
+[theme]
+name = "diecut-papercraft"
+display_name = "diecut Papercraft"
+comment = "Dynamic Papercraft-style icon theme (Gruvbox Dark)"
+inherits = ["Papirus-Dark", "Adwaita", "hicolor"]
+
+[palette]
+mode = "dark"
+background = "#282828"
+darker_background = "#1d2021"
+foreground = "#d5c4a1"
+bright_foreground = "#ebdbb2"
+dark_foreground = "#7c6f64"
+muted = "#504945"
+accent = "#83a598"
+magenta = "#d3869b"
+red = "#fb4934"
+orange = "#fe8019"
+icon_mark = "#d3869b"

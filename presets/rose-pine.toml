@@ -1,0 +1,22 @@
+# Rosé Pine (dark)
+# Official hex codes: https://rosepinetheme.com/palette
+
+[theme]
+name = "diecut-papercraft"
+display_name = "diecut Papercraft"
+comment = "Dynamic Papercraft-style icon theme (Rosé Pine)"
+inherits = ["Papirus-Dark", "Adwaita", "hicolor"]
+
+[palette]
+mode = "dark"
+background = "#191724"
+darker_background = "#110f1a"
+foreground = "#908caa"
+bright_foreground = "#e0def4"
+dark_foreground = "#6e6a86"
+muted = "#403d52"
+accent = "#c4a7e7"
+magenta = "#ebbcba"
+red = "#eb6f92"
+orange = "#f6c177"
+icon_mark = "#ebbcba"

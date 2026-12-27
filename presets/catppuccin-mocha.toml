@@ -1,0 +1,21 @@
+# Catppuccin Mocha (dark)
+# Official hex codes: https://catppuccin.com/palette
+
+[theme]
+name = "diecut-papercraft"
+display_name = "diecut Papercraft"
+comment = "Dynamic Papercraft-style icon theme (Catppuccin Mocha)"
+inherits = ["Papirus-Dark", "Adwaita", "hicolor"]
+
+[palette]
+mode = "dark"
+background = "#1e1e2e"
+darker_background = "#11111b"
+foreground = "#a6adc8"
+bright_foreground = "#cdd6f4"
+dark_foreground = "#6c7086"
+muted = "#45475a"
+accent = "#89b4fa"
+magenta = "#cba6f7"
+red = "#f38ba8"
+orange = "#fab387"

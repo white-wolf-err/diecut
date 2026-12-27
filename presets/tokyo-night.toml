@@ -1,0 +1,20 @@
+# Tokyo Night (diecut default palette)
+
+[theme]
+name = "diecut-papercraft"
+display_name = "diecut Papercraft"
+comment = "Dynamic Papercraft-style icon theme rendered from diecut.toml"
+inherits = ["Papirus-Dark", "Adwaita", "hicolor"]
+
+[palette]
+icon_main = "#7aa2f7"
+icon_main_end = "#8faef6"
+icon_mark = "#bb9af7"
+icon_paper = "#c0caf5"
+icon_body = "#1a1b26"
+icon_edge = "#414868"
+icon_ink = "#565f89"
+icon_shadow = "#0e0e14"
+icon_contrast = "#0e0e14"
+icon_red = "#f7768e"
+icon_orange = "#eb927b"

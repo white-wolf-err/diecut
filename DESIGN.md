@@ -81,15 +81,22 @@ Choose the archetype that best matches the app's real identity (always inspect t
 
 ## 3. Arcade Style Spec
 
-- **Canvas:** `width="512" height="512" viewBox="0 0 512 512" shape-rendering="crispEdges"` (156/191 use this exact `viewBox`; author all new icons on `512×512`).
-- **Exact pixel grid:** **16 × 16 grid of 28-unit pixels** (`16 × 28 = 448`), centered with a **32-unit margin** on all sides (`32 + 448 + 32 = 512`).
-  - Pixel `(col, row)` for `0 ≤ col, row < 16` sits at:
-    - `x = 32 + col * 28`
-    - `y = 32 + row * 28`
-- **Structure & seam prevention:** median **9 lines** of SVG (range: 5–17). Group all pixels of the same color into a **single `<path>`** of `M<x> <y>h<w>v28h-<w>z` subpaths, with `fill="{{ icon_* }}" stroke="{{ icon_* }}"` (hairline same-color stroke prevents anti-aliasing gaps between adjacent cells).
-- **1px crisp outline:** Frame silhouettes with a 1-pixel border in `{{ icon_edge }}` (dark windows/terminals) or `{{ icon_shadow }}` (cutouts/mascots/floating marks).
-- **Flat fills:** Use solid `{{ icon_main }}` (optionally a small top-left band of `{{ icon_main_end }}` for subtle pixel sheen — rare, 9/191), `{{ icon_body }}`, `{{ icon_paper }}`, `{{ icon_mark }}`, `{{ icon_contrast }}`.
-- **Legibility rule:** Do **not** blindly downsample complex shapes — deliberately place single pixels for eyes, prompt chevrons, or letterforms so the silhouette stays unmistakably recognizable on a `16×16` grid.
+### Active `diecut-arcade` baseline (`32×32` borderless)
+- **Canvas:** `width="512" height="512" viewBox="0 0 512 512" shape-rendering="crispEdges"`.
+- **Exact pixel grid:** **32 × 32 grid of 15-unit pixels** (`32 × 15 = 480`), centered with a **16-unit margin** on all sides (`16 + 480 + 16 = 512`).
+  - Pixel `(col, row)` for `0 ≤ col, row < 32` sits at `x = 16 + col * 15`, `y = 16 + row * 15`.
+- **Borderless by default:** Silhouettes sit directly on the canvas with no outer `icon_shadow` border (pass `--outline` to [`build_arcade.py`](docs/reference.md#build_arcadepy) only when a 1px outline is explicitly requested).
+- **Structure & seam prevention:** Group all pixels of the same color into a **single `<path>`** of `M<x> <y>h<w>v15h-<w>z` subpaths, with `fill="{{ icon_* }}" stroke="{{ icon_* }}"` (hairline same-color stroke prevents anti-aliasing gaps between adjacent cells).
+- **Flat fills:** Use solid `{{ icon_main }}`, `{{ icon_main_end }}`, `{{ icon_body }}`, `{{ icon_paper }}`, `{{ icon_mark }}`, `{{ icon_edge }}`, and `{{ icon_contrast }}`.
+- **Folder emblems:** Use `{{ icon_edge }}` on `places/` folders for crisp, subtle contrast.
+- **Legibility rule:** Deliberately place pixels for eyes, prompts, crescent tips, and thin strokes so silhouettes stay unmistakable at launcher sizes (32–64px).
+
+<details>
+<summary>Upstream Omarchy reference baseline (16×16 with outline)</summary>
+
+The upstream `reference/*/arcade/` templates use a **16 × 16 grid of 28-unit pixels** (`32 + col * 28`, `32 + row * 28`) with a 1px `icon_edge` / `icon_shadow` outline. `diecut.py` skips `reference/*/arcade/` by default so `diecut-arcade` stays uniformly `32×32` borderless.
+
+</details>
 
 ---
 
@@ -97,6 +104,6 @@ Choose the archetype that best matches the app's real identity (always inspect t
 
 1. **Get ground truth first.** Locate the app's real icon SVG/PNG (installed under `/usr/share/icons/`, `/usr/share/pixmaps/`, Flatpak exports, or upstream repo) and confirm the exact `Icon=` key from its `.desktop` file.
 2. **Design Papercraft first.** Pick one of the 3 archetypes, trace/simplify to clean flat geometry on `512×512`, assign tokens from Section 1, add hard `icon_shadow` offsets, keep XML minimal and Qt-safe.
-3. **Design Arcade on the 16×16 grid.** Translate the same silhouette and token assignment onto the 16×16 (28-unit) pixel grid with a 1-pixel outline and deliberate detail placement.
+3. **Design Arcade on the 32×32 borderless grid.** Translate the same silhouette and token assignment onto the `32×32` (`15`-unit) pixel grid with deliberate detail placement and no outer `icon_shadow` border.
 4. **Visually QA before keeping.** Render both SVGs via `rsvg-convert` at `16`, `24`, `48`, `64`, and `128px` on **both dark (`#1a1b26`) and light (`#e8eaf6`) backgrounds** (and test with a second non-Tokyo-Night palette to catch contrast bugs or hardcoded hex leaks).
 5. **No hardcoded hex colors.** Lint every `.svg.tpl` to reject any `#...` color literal (except inside gradient-free neutral masks if ever needed — prefer zero literals).
