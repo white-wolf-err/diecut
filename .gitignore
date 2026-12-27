@@ -4,4 +4,4 @@ generated/
 reference/
 __pycache__/
 *.pyc
-preview/*.png
+preview/
