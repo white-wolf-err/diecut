@@ -1,0 +1,7 @@
+# diecut build output, generated assets, upstream clones & caches
+dist/
+generated/
+reference/
+__pycache__/
+*.pyc
+preview/*.png

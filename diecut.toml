@@ -1,0 +1,43 @@
+# diecut default color configuration
+# All values are optional: any omitted key falls back to the built-in
+# Tokyo Night defaults (or is derived from your base colors).
+#
+# Shells (Noctalia v5, Matugen, Wallust, Pywal, etc.) only need to write
+# this file (or ~/.config/diecut/diecut.toml) and run:
+#   ./diecut.py build
+
+[theme]
+name = "diecut-papercraft"
+display_name = "diecut Papercraft"
+comment = "Dynamic Papercraft-style icon theme rendered from diecut.toml"
+inherits = ["Papirus-Dark", "Adwaita", "hicolor"]
+
+[palette]
+# Explicit 11-token contract (matches Omarchy's {{ icon_* }} templates):
+icon_main = "#7aa2f7"
+icon_main_end = "#8faef6"
+icon_mark = "#bb9af7"
+icon_paper = "#c0caf5"
+icon_body = "#1a1b26"
+icon_edge = "#414868"
+icon_ink = "#565f89"
+icon_shadow = "#0e0e14"
+icon_contrast = "#0e0e14"
+icon_red = "#f7768e"
+icon_orange = "#eb927b"
+
+# Minimal alternative — replace [palette] above with just base colors and
+# diecut.py will derive the missing icon_* roles automatically:
+#
+# [palette]
+# mode = "dark"
+# background = "#1a1b26"
+# foreground = "#a9b1d6"
+# bright_foreground = "#c0caf5"
+# dark_foreground = "#565f89"
+# darker_background = "#0e0e14"
+# muted = "#414868"
+# accent = "#7aa2f7"
+# magenta = "#bb9af7"
+# red = "#f7768e"
+# orange = "#eb927b"

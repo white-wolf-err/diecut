@@ -1,0 +1,16 @@
+# Hand-curated symlink aliases: alias_name = "target_template_name"
+# Omit the .svg.tpl extension on both sides.
+
+[apps]
+antigravity-ide = "antigravity"
+"org.localsend.localsend_app" = "localsend"
+"com.alacritty.Alacritty" = "Alacritty"
+"gnome-boxes" = "org.gnome.Boxes"
+"qview" = "com.interversehq.qView"
+
+[places]
+folder-git-repos = "folder-git"
+folder-settings = "folder-config"
+folder-desktop = "user-desktop"
+
+

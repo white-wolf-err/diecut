@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" shape-rendering="crispEdges">
+  <title>Kiln</title>
+  <desc>Kiln's rounded terminal window with a blue arch and glowing flame core in pixels.</desc>
+  <!-- A 16 by 16 grid of 28 unit pixels. Each color is one path of rectangles,
+       with a hairline stroke of its own so no seam shows between neighbors. -->
+  <path fill="{{ icon_shadow }}" stroke="{{ icon_shadow }}" d="M200 340h112v28h-112z"/>
+  <path fill="{{ icon_edge }}" stroke="{{ icon_edge }}" d="M60 32h392v28h-392zM32 60h28v28h-28zM452 60h28v28h-28zM32 88h28v28h-28zM452 88h28v28h-28zM32 116h28v28h-28zM452 116h28v28h-28zM32 144h28v28h-28zM452 144h28v28h-28zM32 172h28v28h-28zM452 172h28v28h-28zM32 200h28v28h-28zM452 200h28v28h-28zM32 228h28v28h-28zM452 228h28v28h-28zM32 256h28v28h-28zM452 256h28v28h-28zM32 284h28v28h-28zM452 284h28v28h-28zM32 312h28v28h-28zM452 312h28v28h-28zM32 340h28v28h-28zM452 340h28v28h-28zM32 368h28v28h-28zM452 368h28v28h-28zM32 396h28v28h-28zM452 396h28v28h-28zM60 424h392v28h-392z"/>
+  <path fill="{{ icon_body }}" stroke="{{ icon_body }}" d="M60 60h392v28h-392zM60 88h112v28h-112zM340 88h112v28h-112zM60 116h84v28h-84zM368 116h84v28h-84zM60 144h84v28h-84zM200 144h112v28h-112zM368 144h84v28h-84zM60 172h84v28h-84zM200 172h28v28h-28zM284 172h28v28h-28zM368 172h84v28h-84zM60 200h84v28h-84zM200 200h28v28h-28zM284 200h28v28h-28zM368 200h84v28h-84zM60 228h84v28h-84zM368 228h84v28h-84zM60 256h84v28h-84zM368 256h84v28h-84zM60 284h84v28h-84zM368 284h84v28h-84zM60 312h84v28h-84zM200 312h28v28h-28zM284 312h28v28h-28zM368 312h84v28h-84zM60 340h84v28h-84zM368 340h84v28h-84zM60 368h56v28h-56zM396 368h56v28h-56zM60 396h392v28h-392z"/>
+  <path fill="{{ icon_ink }}" stroke="{{ icon_ink }}" d="M116 368h280v28h-280z"/>
+  <path fill="{{ icon_main }}" stroke="{{ icon_main }}" d="M200 116h112v28h-112zM172 144h28v28h-28zM312 144h28v28h-28zM172 172h28v28h-28zM312 172h28v28h-28zM172 200h28v28h-28zM312 200h28v28h-28zM172 228h28v28h-28zM312 228h28v28h-28zM172 256h28v28h-28zM312 256h28v28h-28zM172 284h28v28h-28zM312 284h28v28h-28zM172 312h28v28h-28zM312 312h28v28h-28zM144 340h56v28h-56zM312 340h56v28h-56z"/>
+  <path fill="{{ icon_main_end }}" stroke="{{ icon_main_end }}" d="M172 88h168v28h-168zM144 116h56v28h-56zM312 116h56v28h-56zM144 144h28v28h-28zM340 144h28v28h-28zM144 172h28v28h-28zM340 172h28v28h-28zM144 200h28v28h-28zM340 200h28v28h-28zM144 228h28v28h-28zM340 228h28v28h-28zM144 256h28v28h-28zM340 256h28v28h-28zM144 284h28v28h-28zM340 284h28v28h-28zM144 312h28v28h-28zM340 312h28v28h-28z"/>
+  <path fill="{{ icon_paper }}" stroke="{{ icon_paper }}" d="M228 228h56v28h-56zM228 256h56v28h-56zM228 284h56v28h-56z"/>
+  <path fill="{{ icon_mark }}" stroke="{{ icon_mark }}" d="M228 172h56v28h-56zM228 200h56v28h-56zM200 228h28v28h-28zM284 228h28v28h-28zM200 256h28v28h-28zM284 256h28v28h-28zM200 284h28v28h-28zM284 284h28v28h-28zM228 312h56v28h-56z"/>
+</svg>

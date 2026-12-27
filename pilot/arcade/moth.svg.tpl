@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" shape-rendering="crispEdges">
+  <title>Moth</title>
+  <desc>Moth's symmetric luna moth in 16x16 pixels with eyespots and pale body.</desc>
+  <!-- A 16 by 16 grid of 28 unit pixels. Each color is one path of rectangles,
+       with a hairline stroke of its own so no seam shows between neighbors. -->
+  <path fill="{{ icon_shadow }}" stroke="{{ icon_shadow }}" d="M88 60h28v28h-28zM396 60h28v28h-28zM116 88h28v28h-28zM200 88h112v28h-112zM368 88h28v28h-28zM60 116h84v28h-84zM200 116h28v28h-28zM312 116h28v28h-28zM396 116h84v28h-84zM32 144h28v28h-28zM452 144h28v28h-28zM32 172h28v28h-28zM452 172h28v28h-28zM32 200h28v28h-28zM452 200h28v28h-28zM60 228h28v28h-28zM424 228h28v28h-28zM88 256h56v28h-56zM368 256h56v28h-56zM60 284h28v28h-28zM424 284h28v28h-28zM60 312h28v28h-28zM424 312h28v28h-28zM88 340h28v28h-28zM200 340h28v28h-28zM284 340h28v28h-28zM396 340h28v28h-28zM116 368h28v28h-28zM228 368h56v28h-56zM368 368h28v28h-28zM116 396h28v28h-28zM368 396h28v28h-28zM144 424h56v28h-56zM312 424h56v28h-56z"/>
+  <path fill="{{ icon_main }}" stroke="{{ icon_main }}" d="M88 144h28v28h-28zM144 144h28v28h-28zM368 144h28v28h-28zM424 144h28v28h-28zM88 172h28v28h-28zM172 172h56v28h-56zM284 172h56v28h-56zM368 172h28v28h-28zM424 172h28v28h-28zM88 200h84v28h-84zM340 200h112v28h-112zM88 228h112v28h-112zM312 228h112v28h-112z"/>
+  <path fill="{{ icon_main_end }}" stroke="{{ icon_main_end }}" d="M144 116h56v28h-56zM340 116h56v28h-56zM60 144h28v28h-28zM116 144h28v28h-28zM172 144h28v28h-28zM340 144h28v28h-28zM396 144h28v28h-28zM60 172h28v28h-28zM60 200h28v28h-28z"/>
+  <path fill="{{ icon_paper }}" stroke="{{ icon_paper }}" d="M228 116h84v28h-84zM200 144h140v28h-140zM144 172h28v28h-28zM228 172h56v28h-56zM340 172h28v28h-28zM172 200h168v28h-168zM200 228h112v28h-112zM200 256h112v28h-112zM200 284h112v28h-112zM200 312h112v28h-112zM228 340h56v28h-56z"/>
+  <path fill="{{ icon_mark }}" stroke="{{ icon_mark }}" d="M116 60h56v28h-56zM340 60h56v28h-56zM144 88h28v28h-28zM340 88h28v28h-28zM144 256h56v28h-56zM312 256h56v28h-56zM88 284h112v28h-112zM312 284h112v28h-112zM88 312h112v28h-112zM312 312h112v28h-112zM116 340h84v28h-84zM312 340h84v28h-84zM144 368h56v28h-56zM312 368h56v28h-56zM144 396h56v28h-56zM312 396h56v28h-56z"/>
+  <path fill="{{ icon_contrast }}" stroke="{{ icon_contrast }}" d="M116 172h28v28h-28zM396 172h28v28h-28z"/>
+</svg>
