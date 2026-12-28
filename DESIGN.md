@@ -54,7 +54,7 @@ A shell or user only needs to supply a palette (either all 11 tokens explicitly,
 4. **Bold, legible silhouettes.**
    Strip micro-text, noisy gradients, and tiny details that vanish at dock/launcher sizes (32–64px).
 5. **No fragile SVG features.**
-   Avoid `<filter>`, radial/mesh gradients, embedded `<style>` CSS, and avoid relying on `<clipPath>` or `<mask>` where a direct path works (Qt's SVG renderer clips inconsistently — see `sabb4th-omarchy-icons/papercraft/rocks.koreader.KOReader.svg.tpl`).
+   Avoid `<filter>`, radial/mesh gradients, embedded `<style>` CSS, and avoid relying on `<clipPath>` or `<mask>` where a direct path works (Qt's SVG renderer clips inconsistently).
 
 ### The 3 Papercraft Archetypes
 

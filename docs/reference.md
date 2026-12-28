@@ -103,6 +103,24 @@ Converts finalized Papercraft templates into uniform pixel-art templates under `
 
 ---
 
+## `package_release.py`
+
+Packages redistributable `.tar.xz` archives (with `LICENSE`, `NOTICE.md`, `index.theme`, `icon-theme.cache`, normalized `0755`/`0644` permissions, and `SHA256SUMS.txt`) for every preset under `presets/`, refusing any unlicensed `sabb4th-omarchy-icons` source or broken symlink.
+
+```bash
+./package_release.py [--out-dir PATH] [--include-generated] \
+  [--presets SLUG ...] [--variant {papercraft,arcade,both}]
+```
+
+| Flag | Default | Effect |
+| :--- | :--- | :--- |
+| `--out-dir PATH` | `dist/releases` | Output directory for `.tar.xz` archives and `SHA256SUMS.txt`. |
+| `--include-generated` | off | Includes templates under `generated/<variant>/`. |
+| `--presets SLUG ...` | all in `presets/` | Limits packaging to selected preset slugs (e.g. `tokyo-night nord`). |
+| `--variant` | `both` | Packages `papercraft`, `arcade`, or `both`. |
+
+---
+
 ## `tag_git_folders.py`
 
 Tags directories containing `git` as a separated word token (`(?:^|[\s_\-.])git(?:$|[\s_\-.])`, case-insensitive) with `Icon=folder-git` in both `.directory` and GVfs `metadata::custom-icon-name`. Concept: [Alias](../README.md#alias) (Freedesktop themes cannot wildcard-match folder names).

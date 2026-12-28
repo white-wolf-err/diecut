@@ -8,7 +8,7 @@ This repository incorporates or builds upon the works listed below.
 
 ## 1. Omarchy (`omacom/omarchy`) — MIT License
 
-The 11-token `{{ icon_* }}` template contract, the baseline art-direction notes in [DESIGN.md](DESIGN.md), the palette derivation logic in [diecut.py](diecut.py), and the Brave lion path reused in [icons/papercraft/places/folder-brave.svg.tpl](icons/papercraft/places/folder-brave.svg.tpl) originate from or are adapted from [omacom/omarchy](https://github.com/omacom/omarchy).
+The 11-token `{{ icon_* }}` template contract, the baseline art-direction notes in [DESIGN.md](DESIGN.md), the palette derivation logic in [diecut.py](diecut.py), the Brave lion path reused in [icons/papercraft/places/folder-brave.svg.tpl](icons/papercraft/places/folder-brave.svg.tpl), and the optional `reference/omarchy/` app templates bundled in prebuilt release archives originate from or are adapted from [omacom/omarchy](https://github.com/omacom/omarchy).
 
 ```text
 MIT License
@@ -45,10 +45,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## 3. `sabb4th/omarchy-icons` — Local Reference Only
 
-[sabb4th/omarchy-icons](https://github.com/sabb4th/omarchy-icons) does not publish a license file. It is **not** committed, vendored, or redistributed in this repository; `reference/` is git-ignored.
+[sabb4th/omarchy-icons](https://github.com/sabb4th/omarchy-icons) does not publish a license file. It is **not** committed, vendored, built by `diecut.py` / `build_arcade.py` / `package_release.py`, or redistributed in release archives; `reference/` is git-ignored.
 
 ---
 
 ## 4. Application Logos & Trademarks
 
-Icons under [icons/](icons/) depict third-party applications, projects, and file formats (including Alacritty, Brave, btop, CachyOS, COSMIC, Ghostty, KDE/Ark, Kitty, Limine, LocalSend, Luciole, mpv, Noctalia, nwg-look, Opera, Opera GX, PulseEffects/Easy Effects, qView, Shelly, Swash, VS Code, Vulkan, Zathura, Rust, and C++) solely for desktop identification. All trademarks, logos, and brand names belong to their respective owners and are not covered by this repository's copyright license.
+Icons under [icons/](icons/) depict third-party applications, projects, and file formats (including Alacritty, Brave, btop, CachyOS, COSMIC, Ghostty, Helium, KDE/Ark, Kitty, Limine, LocalSend, Luciole, mpv, Noctalia, nwg-look, Opera, Opera GX, PulseEffects/Easy Effects, qView, Shelly, Swash, VS Code, Vulkan, Zathura, Rust, and C++) solely for desktop identification. All trademarks, logos, and brand names belong to their respective owners and are not covered by this repository's copyright license.

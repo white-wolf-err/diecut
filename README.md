@@ -82,7 +82,21 @@ Switch to any built-in preset with [`--config`](docs/reference.md#global-options
 
 ## Quick start
 
-### 1. Clone, lint, and build
+### Option A: Download prebuilt release archives
+
+Grab any preset (`.tar.xz` with `6,190` Papercraft or `6,199` Arcade SVGs, `~5,540` symlinks, `LICENSE`, and `NOTICE.md`) from [GitHub Releases](https://github.com/white-wolf-err/diecut/releases/latest) and extract directly into `~/.local/share/icons/`:
+
+```bash
+mkdir -p ~/.local/share/icons
+tar -xf diecut-papercraft-tokyo-night.tar.xz -C ~/.local/share/icons/
+tar -xf diecut-arcade-tokyo-night.tar.xz -C ~/.local/share/icons/
+```
+
+Each preset extracts to its own directory (e.g. `diecut-papercraft-nord`), so multiple presets can coexist.
+
+### Option B: Build from source
+
+#### 1. Clone, lint, and build
 
 ```bash
 git clone https://github.com/white-wolf-err/diecut.git
@@ -91,7 +105,7 @@ cd diecut
 ./diecut.py build --variant both --cache
 ```
 
-### 2. Link into `~/.local/share/icons`
+#### 2. Link into `~/.local/share/icons`
 
 ```bash
 mkdir -p ~/.local/share/icons
@@ -99,7 +113,7 @@ ln -sfn "$PWD/dist/diecut-papercraft" ~/.local/share/icons/diecut-papercraft
 ln -sfn "$PWD/dist/diecut-arcade" ~/.local/share/icons/diecut-arcade
 ```
 
-### 3. Activate the theme
+#### 3. Activate the theme
 
 Select `diecut-papercraft` or `diecut-arcade` in your desktop settings.
 
@@ -120,9 +134,9 @@ gsettings set org.gnome.desktop.interface icon-theme 'diecut-arcade'
 
 </details>
 
-### 4. Optional: expand to 6,200+ icons
+#### 4. Optional: expand to 6,190+ icons
 
-This repository commits **42** handcrafted Papercraft and **36** handcrafted Arcade overrides. With a local Papirus `64x64` (plus `32x32/emblems`) install, you can generate the full base set (**6,194** Papercraft / **6,203** Arcade SVGs plus **~5,540** symlinks across `apps`, `places`, `mimetypes`, `devices`, and `emblems`) — follow [Generate the full Papirus and Arcade base sets](docs/guides.md#generate-the-full-papirus-and-arcade-base-sets).
+This repository commits **43** handcrafted Papercraft and **37** handcrafted Arcade overrides. With a local Papirus `64x64` (plus `32x32/emblems`) install, you can generate the full base set (**6,190** Papercraft / **6,199** Arcade SVGs plus **~5,540** symlinks across `apps`, `places`, `mimetypes`, `devices`, and `emblems`) — follow [Generate the full Papirus and Arcade base sets](docs/guides.md#generate-the-full-papirus-and-arcade-base-sets).
 
 ---
 
@@ -152,7 +166,7 @@ Both variants share the same token names and palette file. See [DESIGN.md](DESIG
 A **source layer** sets override priority when the same icon name exists in more than one place. Higher layers replace lower layers cleanly:
 
 1. `generated/<variant>/` — optional auto-templated base icons (lowest priority; enabled with [`--include-generated`](docs/reference.md#build)).
-2. `reference/` — optional read-only upstream clones (`omacom/omarchy` and `sabb4th/omarchy-icons`; never committed).
+2. `reference/omarchy/` — optional read-only MIT-licensed upstream clone ([omacom/omarchy](https://github.com/omacom/omarchy); never committed).
 3. `icons/<variant>/` — handcrafted overrides in this repository (highest priority).
 
 ### Alias
@@ -164,11 +178,11 @@ An **alias** is a symlink from an alternate icon name (such as `gnome-boxes` or 
 The **build cache** records a hash of the resolved palette, template sources, and manifest files in `dist/<theme>/.diecut-hash`. Re-running [`diecut.py build`](docs/reference.md#build) with unchanged inputs exits immediately as a no-op, keeping shell and wallpaper hooks fast.
 
 <details>
-<summary>Included handcrafted overrides (42 Papercraft · 36 Arcade)</summary>
+<summary>Included handcrafted overrides (43 Papercraft · 37 Arcade)</summary>
 
-- **Papercraft apps (33):** `Alacritty`, `applications-system`, `brave-origin`, `btop`, `cachy-update-blue`, `cachyos-pi`, `com.interversehq.qView`, `com.mitchellh.ghostty`, `com.system76.CosmicFiles`, `com.system76.CosmicScreenshot`, `com.system76.CosmicSettings`, `com.system76.CosmicTerm`, `com.system76.CosmicViewer`, `dev.edfloreshz.CosmicTweaks`, `dev.lemmy.swash`, `dev.noctalia.luciole`, `kitty`, `LimineSnapperSync`, `localsend`, `mpv`, `noctalia`, `nwg-look`, `opera-gx`, `org.cachyos.hello`, `org.cachyos.KernelManager`, `org.cachyos.scx-manager`, `org.gnome.Boxes`, `org.mandara.studio`, `qt5ct`, `qt6ct`, `shelly`, `vkcube`, `vkcubepp`
+- **Papercraft apps (34):** `Alacritty`, `applications-system`, `brave-origin`, `btop`, `cachy-update-blue`, `cachyos-pi`, `com.interversehq.qView`, `com.mitchellh.ghostty`, `com.system76.CosmicFiles`, `com.system76.CosmicScreenshot`, `com.system76.CosmicSettings`, `com.system76.CosmicTerm`, `com.system76.CosmicViewer`, `dev.edfloreshz.CosmicTweaks`, `dev.lemmy.swash`, `dev.noctalia.luciole`, `helium-browser`, `kitty`, `LimineSnapperSync`, `localsend`, `mpv`, `noctalia`, `nwg-look`, `opera-gx`, `org.cachyos.hello`, `org.cachyos.KernelManager`, `org.cachyos.scx-manager`, `org.gnome.Boxes`, `org.mandara.studio`, `qt5ct`, `qt6ct`, `shelly`, `vkcube`, `vkcubepp`
 - **Papercraft places (7) & mimetypes (2):** `folder-academics`, `folder-backend`, `folder-brave`, `folder-config`, `folder-forge`, `folder-go`, `user-desktop`, `text-x-c++src`, `text-x-rust`
-- **Arcade apps (13):** `ark`, `btop`, `document-viewer`, `LimineSnapperSync`, `opera-gx`, `org.mandara.studio`, `pulseeffects`, `qt5ct`, `qt6ct`, `qvidcap`, `vim`, `virt-manager`, `vscode`
+- **Arcade apps (14):** `ark`, `btop`, `document-viewer`, `helium-browser`, `LimineSnapperSync`, `opera-gx`, `org.mandara.studio`, `pulseeffects`, `qt5ct`, `qt6ct`, `qvidcap`, `vim`, `virt-manager`, `vscode`
 - **Arcade places (16) & mimetypes (7):** `folder`, `folder-academics`, `folder-backend`, `folder-brave`, `folder-config`, `folder-documents`, `folder-download`, `folder-downloads`, `folder-forge`, `folder-git`, `folder-go`, `folder-pictures`, `folder-projects`, `folder-publicshare`, `folder-videos`, `user-desktop`, `application-json`, `application-pdf`, `application-x-iso`, `text-x-c++src`, `text-x-install`, `text-x-markdown`, `text-x-rust`
 
 </details>

@@ -16,7 +16,9 @@ jobs:
           python-version: "3.12"
 
       - name: Lint templates
-        run: ./diecut.py lint --variant both
+        run: |
+          python3 -m py_compile diecut.py build_arcade.py convert_papirus.py package_release.py tag_git_folders.py
+          ./diecut.py lint --variant both
 
       - name: Verify presets
         run: |

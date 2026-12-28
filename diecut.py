@@ -249,12 +249,7 @@ def collect_sources(
             layers.append(("apps", gen_root, "flat"))
 
     if use_reference:
-        layers.extend(
-            [
-                ("apps", ROOT / "reference" / "omarchy" / "icons" / variant, "flat"),
-                ("apps", ROOT / "reference" / "sabb4th-omarchy-icons" / variant, "flat"),
-            ]
-        )
+        layers.append(("apps", ROOT / "reference" / "omarchy" / "icons" / variant, "flat"))
 
     layers.append(("apps", ROOT / "icons" / variant, "flat"))
     for ctx in ("apps", "places", "mimetypes", "devices", "emblems"):
@@ -406,6 +401,7 @@ def _build_one(variant: str, base_cfg: dict, palette: dict[str, str], args: argp
 
     out_dir.parent.mkdir(parents=True, exist_ok=True)
     tmp_dir = pathlib.Path(tempfile.mkdtemp(prefix=f".{out_dir.name}.", dir=out_dir.parent))
+    os.chmod(tmp_dir, 0o755)
     backup_dir: pathlib.Path | None = None
     rendered_count = 0
     link_count = 0
@@ -425,6 +421,7 @@ def _build_one(variant: str, base_cfg: dict, palette: dict[str, str], args: argp
                     dst.write_text(rendered, encoding="utf-8")
                 else:
                     shutil.copy2(src, dst)
+                    os.chmod(dst, 0o644)
                 available.add(name)
                 rendered_count += 1
             available_by_ctx[ctx] = available
