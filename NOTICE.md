@@ -51,4 +51,4 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## 4. Application Logos & Trademarks
 
-Icons under [icons/](icons/) depict third-party applications, projects, and file formats (including Alacritty, Brave, btop, CachyOS, COSMIC, Ghostty, Helium, KDE/Ark, Kitty, Limine, LocalSend, Luciole, mpv, Noctalia, nwg-look, Opera, Opera GX, PulseEffects/Easy Effects, qView, Shelly, Swash, VS Code, Vulkan, Zathura, Rust, and C++) solely for desktop identification. All trademarks, logos, and brand names belong to their respective owners and are not covered by this repository's copyright license.
+Icons under [icons/](icons/) depict third-party applications, projects, and file formats (including Alacritty, Brave, btop, CachyOS, COSMIC, Ghostty, Helium, iLoader, KDE/Ark, Kitty, KOReader, Limine, LocalSend, Luciole, mpv, Noctalia, nwg-look, Omayt, Opera, Opera GX, PulseEffects/Easy Effects, qView, Shelly, Swash, VS Code, Vulkan, Yazi, Zathura, Rust, and C++) solely for desktop identification. All trademarks, logos, and brand names belong to their respective owners and are not covered by this repository's copyright license.
