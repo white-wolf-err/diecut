@@ -144,7 +144,7 @@ Freedesktop themes automatically match standard XDG folders (`Desktop`, `Documen
 
 **Assumes:** [Source layer](../README.md#source-layer), [`convert_papirus.py`](reference.md#convert_papiruspy), [`build_arcade.py`](reference.md#build_arcadepy).
 
-1. Ensure `rsvg-convert` is installed and Papirus `64x64` exists at `~/.local/share/icons/Papirus/64x64`.
+1. Ensure `rsvg-convert` is installed and `papirus-icon-theme` is available (auto-detected in `~/.local/share/icons/Papirus` or `/usr/share/icons/Papirus`, or pass `--papirus-dir`).
 2. Convert Papirus SVGs into `generated/papercraft/`.
 
    ```bash

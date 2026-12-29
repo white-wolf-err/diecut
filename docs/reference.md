@@ -4,6 +4,34 @@ One entry per CLI command, configuration section, color token, and manifest file
 
 ---
 
+## `install.sh`
+
+Interactive (when stdin is a TTY) and scriptable installer for cloned checkouts. Checks Python 3.11+, optional `rsvg-convert`, `gtk-update-icon-cache`, and Papirus (auto-detecting `~/.local/share/icons/Papirus`, `$XDG_DATA_HOME/icons/Papirus`, `/usr/share/icons/Papirus`, and `/usr/local/share/icons/Papirus`), prints distro-specific install hints without running `sudo`, optionally generates `generated/`, builds into `dist/`, installs via symlink or copy, and can update existing GTK/Qt/KDE configs.
+
+```bash
+./install.sh [OPTIONS]
+```
+
+| Flag | Default | Effect |
+| :--- | :--- | :--- |
+| `-y`, `--yes`, `--non-interactive` | off | Skips prompts and uses flags/defaults. |
+| `--variant {papercraft,arcade,both}` | `both` | Variant(s) to build and install. |
+| `--preset SLUG` | `tokyo-night` | Preset name under `presets/`. |
+| `--config PATH` | — | Custom `diecut.toml` (overrides `--preset`). |
+| `--install-dir PATH` | `~/.local/share/icons` | Target icons directory. |
+| `--mode {symlink,copy}` / `--copy` | `symlink` | Links `dist/` or copies standalone theme dirs. |
+| `--with-generated` / `--no-generated` | auto | Includes `generated/` (builds from Papirus if missing) or builds handcrafted overrides only. |
+| `--rebuild-generated` | off | Forces regenerating `generated/` from Papirus. |
+| `--papirus-dir PATH` | auto-detected | Explicit Papirus theme directory. |
+| `--save-config` | off | Copies selected config to `$XDG_CONFIG_HOME/diecut/diecut.toml` (backs up existing to `.bak`). |
+| `--activate {none,papercraft,arcade}` | `none` (prompted interactively) | Updates existing `gsettings`, GTK 3/4, `qt5ct`/`qt6ct`, and `kdeglobals` configs. |
+| `--cosmic` | off | Also updates `libcosmic` `v2/icon_theme` files when activating. |
+| `--no-cache` | off | Skips `gtk-update-icon-cache` / `gtk4-update-icon-cache`. |
+| `--uninstall` | off | Removes `diecut-papercraft` / `diecut-arcade` from `--install-dir`. |
+| `--dry-run` | off | Prints planned commands without modifying files. |
+
+---
+
 ## `diecut.py`
 
 Main CLI for inspecting [palettes](../README.md#palette), validating [templates](../README.md#template), and compiling Freedesktop icon themes.
@@ -64,7 +92,8 @@ Converts a local Papirus icon set (`~/.local/share/icons/Papirus/64x64`, plus `3
 
 ```bash
 ./convert_papirus.py (--pilot | --all) \
-  [--contexts {apps,places,mimetypes,devices,emblems} ...]
+  [--contexts {apps,places,mimetypes,devices,emblems} ...] \
+  [--papirus-dir PATH]
 ```
 
 | Flag | Default | Effect |
@@ -72,6 +101,7 @@ Converts a local Papirus icon set (`~/.local/share/icons/Papirus/64x64`, plus `3
 | `--pilot` | required (or `--all`) | Renders a side-by-side conversion check sheet. |
 | `--all` | required (or `--pilot`) | Converts all matching Papirus icons into `generated/papercraft/`. |
 | `--contexts` | `apps` | Limits conversion to selected contexts (`apps`, `places`, `mimetypes`, `devices`, `emblems`). |
+| `--papirus-dir PATH` | auto-detected | Path to Papirus theme dir (checks `$XDG_DATA_HOME/icons/Papirus`, `~/.local/share/icons/Papirus`, `/usr/share/icons/Papirus`, `/usr/local/share/icons/Papirus`). |
 
 ---
 

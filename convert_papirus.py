@@ -13,6 +13,7 @@ import base64
 import colorsys
 import configparser
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -21,7 +22,24 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parent
-PAPIRUS = pathlib.Path.home() / ".local/share/icons/Papirus/64x64"
+def find_papirus_64(explicit: pathlib.Path | None = None) -> pathlib.Path:
+    if explicit is not None:
+        exp = explicit.expanduser().resolve()
+        return exp if exp.name == "64x64" else (exp / "64x64")
+    xdg_data = pathlib.Path(os.environ.get("XDG_DATA_HOME", pathlib.Path.home() / ".local/share"))
+    candidates = [
+        xdg_data / "icons/Papirus/64x64",
+        pathlib.Path.home() / ".local/share/icons/Papirus/64x64",
+        pathlib.Path("/usr/share/icons/Papirus/64x64"),
+        pathlib.Path("/usr/local/share/icons/Papirus/64x64"),
+    ]
+    for c in candidates:
+        if c.is_dir():
+            return c
+    return candidates[0]
+
+
+PAPIRUS = find_papirus_64()
 GEN_DIR = ROOT / "generated" / "papercraft"
 MANIFEST_LINKS = ROOT / "manifests" / "papirus-links.json"
 
@@ -625,12 +643,20 @@ def cmd_pilot() -> int:
 
 
 def cmd_all(contexts: list[str]) -> int:
+    if not PAPIRUS.is_dir():
+        raise SystemExit(
+            f"Papirus 64x64 directory not found: {PAPIRUS}\n"
+            "Install papirus-icon-theme or pass --papirus-dir /path/to/Papirus."
+        )
     links: dict[str, dict[str, str]] = {}
     if MANIFEST_LINKS.is_file():
         links = json.loads(MANIFEST_LINKS.read_text(encoding="utf-8"))
 
     for ctx in contexts:
         src_dir = (PAPIRUS.parent / "32x32" / "emblems") if ctx == "emblems" else (PAPIRUS / ctx)
+        if not src_dir.is_dir():
+            print(f"WARN {ctx}: source directory not found ({src_dir}), skipping")
+            continue
         out_dir = GEN_DIR / ctx
         out_dir.mkdir(parents=True, exist_ok=True)
         ctx_links: dict[str, str] = {}
@@ -669,7 +695,10 @@ def main() -> int:
     g.add_argument("--pilot", action="store_true", help="Render Step 3 side-by-side comparison sheet")
     g.add_argument("--all", action="store_true", help="Convert full Papirus sets into generated/papercraft/")
     parser.add_argument("--contexts", nargs="+", default=["apps"], choices=["apps", "places", "mimetypes", "devices", "emblems"])
+    parser.add_argument("--papirus-dir", type=pathlib.Path, default=None, help="Path to Papirus theme dir (auto-detected if omitted)")
     args = parser.parse_args()
+    global PAPIRUS
+    PAPIRUS = find_papirus_64(args.papirus_dir)
     if args.pilot:
         return cmd_pilot()
     return cmd_all(args.contexts)

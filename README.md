@@ -94,7 +94,22 @@ tar -xf diecut-arcade-tokyo-night.tar.xz -C ~/.local/share/icons/
 
 Each preset extracts to its own directory (e.g. `diecut-papercraft-nord`), so multiple presets can coexist.
 
-### Option B: Build from source
+### Option B: Clone and run `install.sh`
+
+`install.sh` checks Python 3.11+ (plus optional `rsvg-convert`, `gtk-update-icon-cache`, and Papirus), builds your chosen variant(s) and preset, installs into `~/.local/share/icons`, and can activate the theme in existing GTK/Qt/KDE configs.
+
+```bash
+git clone https://github.com/white-wolf-err/diecut.git
+cd diecut
+./install.sh                                       # interactive setup
+# or non-interactive:
+./install.sh --yes --preset nord --with-generated --activate arcade
+```
+
+See [`install.sh` reference](docs/reference.md#installsh) for all flags (including `--copy`, `--config`, `--install-dir`, `--dry-run`, and `--uninstall`).
+
+<details>
+<summary>Manual build steps (without install.sh)</summary>
 
 #### 1. Clone, lint, and build
 
@@ -112,6 +127,8 @@ mkdir -p ~/.local/share/icons
 ln -sfn "$PWD/dist/diecut-papercraft" ~/.local/share/icons/diecut-papercraft
 ln -sfn "$PWD/dist/diecut-arcade" ~/.local/share/icons/diecut-arcade
 ```
+
+</details>
 
 #### 3. Activate the theme
 

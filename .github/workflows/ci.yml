@@ -17,8 +17,10 @@ jobs:
 
       - name: Lint templates
         run: |
+          bash -n install.sh
           python3 -m py_compile diecut.py build_arcade.py convert_papirus.py package_release.py tag_git_folders.py
           ./diecut.py lint --variant both
+          ./install.sh --yes --dry-run --preset nord --no-generated --activate papercraft
 
       - name: Verify presets
         run: |
