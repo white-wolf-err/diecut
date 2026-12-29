@@ -1,12 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <title>Adobe Acrobat Reader</title>
-  <desc>Rounded red squircle with the sweeping Adobe Acrobat trefoil ribbon mark.</desc>
+  <desc>Bare sweeping Adobe Acrobat trefoil ribbon mark with flat hard shadow.</desc>
   <defs>
-    <rect id="tile" x="52" y="48" width="408" height="408" rx="88"/>
-    <path id="ribbon" d="M 358 308 C 330 282 276 286 226 300 C 176 314 134 342 128 366 C 122 388 156 396 184 366 C 216 332 246 254 258 192 C 270 130 258 104 238 108 C 218 112 214 148 232 192 C 254 246 300 300 342 324 C 378 344 396 340 390 320 C 386 308 372 302 358 308 Z"/>
+    <path id="ribbon" d="M 392 332 C 354 296 282 302 216 320 C 150 338 92 376 84 408 C 76 438 122 448 160 408 C 202 362 242 258 258 176 C 274 94 258 58 232 64 C 206 70 200 118 224 176 C 254 248 314 320 370 352 C 418 378 442 374 434 346 C 428 330 410 322 392 332 Z"/>
   </defs>
-  <use href="#tile" fill="{{ icon_shadow }}" transform="translate(0 10)" opacity="0.6"/>
-  <use href="#tile" fill="{{ icon_red }}"/>
-  <use href="#ribbon" fill="none" stroke="{{ icon_shadow }}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 8)" opacity="0.28"/>
-  <use href="#ribbon" fill="none" stroke="{{ icon_paper }}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#ribbon" fill="none" stroke="{{ icon_shadow }}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 10)"/>
+  <use href="#ribbon" fill="none" stroke="{{ icon_red }}" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
