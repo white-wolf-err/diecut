@@ -151,9 +151,9 @@ gsettings set org.gnome.desktop.interface icon-theme 'diecut-arcade'
 
 </details>
 
-#### 4. Optional: expand to 6,190+ icons
+#### 4. Optional: expand to 6,210+ icons
 
-This repository commits **47** handcrafted Papercraft and **41** handcrafted Arcade overrides. With a local Papirus `64x64` (plus `32x32/emblems`) install, you can generate the full base set (**6,194** Papercraft / **6,203** Arcade SVGs plus **~5,540** symlinks across `apps`, `places`, `mimetypes`, `devices`, and `emblems`) — follow [Generate the full Papirus and Arcade base sets](docs/guides.md#generate-the-full-papirus-and-arcade-base-sets).
+This repository commits **87** handcrafted Papercraft and **81** handcrafted Arcade overrides. With a local Papirus `64x64` (plus `32x32/emblems`) install, you can generate the full base set (**6,214** Papercraft / **6,223** Arcade SVGs plus **~5,560** symlinks across `apps`, `places`, `mimetypes`, `devices`, and `emblems`) — follow [Generate the full Papirus and Arcade base sets](docs/guides.md#generate-the-full-papirus-and-arcade-base-sets).
 
 ---
 
@@ -195,11 +195,14 @@ An **alias** is a symlink from an alternate icon name (such as `gnome-boxes` or 
 The **build cache** records a hash of the resolved palette, template sources, and manifest files in `dist/<theme>/.diecut-hash`. Re-running [`diecut.py build`](docs/reference.md#build) with unchanged inputs exits immediately as a no-op, keeping shell and wallpaper hooks fast.
 
 <details>
-<summary>Included handcrafted overrides (47 Papercraft · 41 Arcade)</summary>
+<summary>Included handcrafted overrides (87 Papercraft · 81 Arcade)</summary>
 
-- **Papercraft apps (38):** `Alacritty`, `applications-system`, `brave-origin`, `btop`, `cachy-update-blue`, `cachyos-pi`, `com.interversehq.qView`, `com.mitchellh.ghostty`, `com.system76.CosmicFiles`, `com.system76.CosmicScreenshot`, `com.system76.CosmicSettings`, `com.system76.CosmicTerm`, `com.system76.CosmicViewer`, `dev.edfloreshz.CosmicTweaks`, `dev.lemmy.swash`, `dev.noctalia.luciole`, `helium-browser`, `iloader`, `kitty`, `LimineSnapperSync`, `localsend`, `mpv`, `noctalia`, `nwg-look`, `omayt`, `opera-gx`, `org.cachyos.hello`, `org.cachyos.KernelManager`, `org.cachyos.scx-manager`, `org.gnome.Boxes`, `org.mandara.studio`, `qt5ct`, `qt6ct`, `rocks.koreader.KOReader`, `shelly`, `vkcube`, `vkcubepp`, `yazi`
+- **Papercraft apps (78):**
+  - *Adobe Creative Cloud (20):* `acroread`, `AdobeAfterEffect`, `AdobeAnimate`, `AdobeAudition`, `AdobeBridge`, `AdobeCharacterAnimator`, `AdobeDimension`, `AdobeDreamweaver`, `AdobeFresco`, `AdobeIllustrator`, `AdobeIncopy`, `AdobeIndesign`, `AdobeLightroom`, `AdobeLightroomClassic`, `AdobeMediaEncoder`, `AdobePhotoshop`, `AdobePremierePro`, `AdobePremiereRush`, `AdobeUpdate`, `AdobeXD`
+  - *ArtCraft Suite (20):* `ai.storyteller.anicraft`, `ai.storyteller.artcraft-launcher`, `ai.storyteller.boxcraft`, `ai.storyteller.cadcraft`, `ai.storyteller.deckcraft`, `ai.storyteller.designcraft`, `ai.storyteller.effectcraft`, `ai.storyteller.figcraft`, `ai.storyteller.filmcraft`, `ai.storyteller.fontcraft`, `ai.storyteller.gridcraft`, `ai.storyteller.lightcraft`, `ai.storyteller.loopcraft`, `ai.storyteller.materialcraft`, `ai.storyteller.pdfcraft`, `ai.storyteller.photocraft`, `ai.storyteller.soundcraft`, `ai.storyteller.texturecraft`, `ai.storyteller.vectorcraft`, `ai.storyteller.wordcraft`
+  - *Other apps (38):* `Alacritty`, `applications-system`, `brave-origin`, `btop`, `cachy-update-blue`, `cachyos-pi`, `com.interversehq.qView`, `com.mitchellh.ghostty`, `com.system76.CosmicFiles`, `com.system76.CosmicScreenshot`, `com.system76.CosmicSettings`, `com.system76.CosmicTerm`, `com.system76.CosmicViewer`, `dev.edfloreshz.CosmicTweaks`, `dev.lemmy.swash`, `dev.noctalia.luciole`, `helium-browser`, `iloader`, `kitty`, `LimineSnapperSync`, `localsend`, `mpv`, `noctalia`, `nwg-look`, `omayt`, `opera-gx`, `org.cachyos.hello`, `org.cachyos.KernelManager`, `org.cachyos.scx-manager`, `org.gnome.Boxes`, `org.mandara.studio`, `qt5ct`, `qt6ct`, `rocks.koreader.KOReader`, `shelly`, `vkcube`, `vkcubepp`, `yazi`
 - **Papercraft places (7) & mimetypes (2):** `folder-academics`, `folder-backend`, `folder-brave`, `folder-config`, `folder-forge`, `folder-go`, `user-desktop`, `text-x-c++src`, `text-x-rust`
-- **Arcade apps (18):** `ark`, `btop`, `document-viewer`, `helium-browser`, `iloader`, `LimineSnapperSync`, `omayt`, `opera-gx`, `org.mandara.studio`, `pulseeffects`, `qt5ct`, `qt6ct`, `qvidcap`, `rocks.koreader.KOReader`, `vim`, `virt-manager`, `vscode`, `yazi`
+- **Arcade apps (58):** the same 20 *Adobe Creative Cloud* + 20 *ArtCraft Suite* overrides above, plus `ark`, `btop`, `document-viewer`, `helium-browser`, `iloader`, `LimineSnapperSync`, `omayt`, `opera-gx`, `org.mandara.studio`, `pulseeffects`, `qt5ct`, `qt6ct`, `qvidcap`, `rocks.koreader.KOReader`, `vim`, `virt-manager`, `vscode`, `yazi`
 - **Arcade places (16) & mimetypes (7):** `folder`, `folder-academics`, `folder-backend`, `folder-brave`, `folder-config`, `folder-documents`, `folder-download`, `folder-downloads`, `folder-forge`, `folder-git`, `folder-go`, `folder-pictures`, `folder-projects`, `folder-publicshare`, `folder-videos`, `user-desktop`, `application-json`, `application-pdf`, `application-x-iso`, `text-x-c++src`, `text-x-install`, `text-x-markdown`, `text-x-rust`
 
 </details>

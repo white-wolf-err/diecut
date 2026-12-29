@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" shape-rendering="crispEdges">
+  <title>ai.storyteller.fontcraft</title>
+  <desc>ai.storyteller.fontcraft in crisp 32x32 Arcade pixel art.</desc>
+  <!-- A 32 by 32 grid of 15 unit pixels. Each color is one path of rectangles,
+       with a hairline stroke of its own so no seam shows between neighbors. -->
+  <path fill="{{ icon_paper }}" stroke="{{ icon_paper }}" d="M256 166h75v15h-75zM241 181h120v15h-120zM226 196h150v15h-150zM226 211h30v15h-30zM271 211h105v15h-105zM226 226h30v15h-30zM271 226h120v15h-120zM241 241h150v15h-150zM241 256h150v15h-150zM241 271h150v15h-150zM241 286h150v15h-150zM226 301h165v15h-165zM226 316h150v15h-150zM226 331h150v15h-150zM241 346h135v15h-135zM241 361h135v15h-135z"/>
+  <path fill="{{ icon_orange }}" stroke="{{ icon_orange }}" d="M106 61h300v15h-300zM91 76h330v15h-330zM76 91h360v15h-360zM61 106h390v15h-390zM61 121h390v15h-390zM61 136h390v15h-390zM61 151h390v15h-390zM61 166h195v15h-195zM331 166h120v15h-120zM61 181h180v15h-180zM361 181h90v15h-90zM61 196h165v15h-165zM376 196h75v15h-75zM61 211h165v15h-165zM376 211h75v15h-75zM61 226h120v15h-120zM391 226h60v15h-60zM61 241h75v15h-75zM391 241h60v15h-60zM61 256h60v15h-60zM391 256h60v15h-60zM61 271h45v15h-45zM391 271h60v15h-60zM61 286h45v15h-45zM391 286h60v15h-60zM61 301h60v15h-60zM391 301h60v15h-60zM61 316h165v15h-165zM376 316h75v15h-75zM61 331h165v15h-165zM376 331h75v15h-75zM61 346h180v15h-180zM376 346h75v15h-75zM61 361h180v15h-180zM376 361h75v15h-75zM61 376h390v15h-390zM76 391h360v15h-360zM76 406h360v15h-360zM91 421h330v15h-330zM121 436h270v15h-270z"/>
+  <path fill="{{ icon_contrast }}" stroke="{{ icon_contrast }}" d="M256 211h15v15h-15zM181 226h45v15h-45zM256 226h15v15h-15zM136 241h105v15h-105zM121 256h120v15h-120zM106 271h135v15h-135zM106 286h135v15h-135zM121 301h105v15h-105z"/>
+</svg>
