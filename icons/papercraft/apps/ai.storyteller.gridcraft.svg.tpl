@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <title>Gridcraft</title>
   <desc>True-to-original Gridcraft artwork re-tokenized to dynamic diecut palette colors with flat hard shadow.</desc>
-  <defs>
+  <defs><linearGradient id="main" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{{ icon_main }}"/><stop offset="1" stop-color="{{ icon_main_end }}"/></linearGradient>
     <clipPath id="gridcraft-tile"><rect width="512" height="512" rx="112"/></clipPath>
   </defs>
   <rect x="42.0" y="48.0" width="428.0" height="428.0" rx="93.6" fill="{{ icon_shadow }}" opacity="0.6"/>
@@ -12,7 +12,7 @@
        app colour {{ icon_main }} (proposed). -->
   
   <g clip-path="url(#gridcraft-tile)">
-    <rect width="512" height="512" fill="{{ icon_main }}"/>
+    <rect width="512" height="512" fill="url(#main)"/>
     <g transform="rotate(-6 256 268)" stroke="{{ icon_contrast }}" stroke-linejoin="round" stroke-linecap="round">
       <!-- page with a folded top-right corner -->
       <path d="M112 76 H336 L404 144 V440 H112 Z" fill="{{ icon_paper }}" stroke-width="14"/>
