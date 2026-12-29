@@ -123,7 +123,7 @@ Converts finalized Papercraft templates into uniform pixel-art templates under `
 | :--- | :--- | :--- |
 | `--benchmark` | required (or `--all`) | Renders a grid-size comparison sheet on sample icons. |
 | `--all` | required (or `--benchmark`) | Converts the Papercraft source stack into `generated/arcade/`. |
-| `--grid` | `32` | Pixel grid resolution (`16`, `20`, `24`, `28`, or `32`). |
+| `--grid` | `24` | Pixel grid resolution (`16`, `20`, `24`, `28`, or `32`). Default `24` balances crisp retro pixelation with legibility; `pad=2` on `mimetypes` aligns auto-converted sheets with handcrafted heights. |
 | `--outline` | off | Adds a 1px `icon_shadow` outer border (default is borderless). |
 | `--no-outline` | — | Deprecated alias; borderless is now the default. |
 | `--alpha-thresh` | see source | Alpha coverage cutoff for cell occupancy. |

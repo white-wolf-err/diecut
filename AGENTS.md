@@ -12,7 +12,7 @@ Read only the reference a branch needs:
 
 - Put handcrafted overrides under `icons/<variant>/<context>/`; `icons/` overrides `reference/omarchy/` and `generated/` (`sabb4th/omarchy-icons` is never built or shipped).
 - Use only the 11 `{{ icon_* }}` tokens in `.svg.tpl` files. Inspect the app's real upstream logo before authoring geometry.
-- Default Arcade style is **borderless `32×32`** (`15`-unit pixels, offset `16` inside `512×512`). Pass `--outline` to `build_arcade.py` only when an outline is explicitly requested.
+- Default Arcade style is **borderless `24×24`** (`20`-unit pixels, offset `16` inside `512×512`; fine-detail handcrafted overrides like monograms/folders/file emblems may stay on `32×32` `15`-unit pixels). Pass `--outline` to `build_arcade.py` only when an outline is explicitly requested.
 - Preserve cross-context symlinks (`../apps/<name>`) when touching `convert_papirus.py`, `diecut.py`, or `manifests/papirus-links.json`.
 - Keep `generated/`, `reference/`, `dist/`, and `preview/*.png` out of Git. Put curated README images in `docs/assets/`.
 

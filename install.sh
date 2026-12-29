@@ -519,8 +519,8 @@ if [[ "$NEED_GEN_ARC" -eq 1 ]]; then
       die "rsvg-convert is required to generate Arcade templates. Hint: $(pkg_hint rsvg)"
     fi
   else
-    info "Generating borderless 32x32 Arcade templates -> generated/arcade/ ..."
-    run_cmd "$PYTHON_BIN" "${REPO_ROOT}/build_arcade.py" --all --grid 32
+    info "Generating borderless 24x24 Arcade templates -> generated/arcade/ ..."
+    run_cmd "$PYTHON_BIN" "${REPO_ROOT}/build_arcade.py" --all --grid 24
   fi
 fi
 

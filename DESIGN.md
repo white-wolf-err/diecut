@@ -81,10 +81,11 @@ Choose the archetype that best matches the app's real identity (always inspect t
 
 ## 3. Arcade Style Spec
 
-### Active `diecut-arcade` baseline (`32×32` borderless)
+### Active `diecut-arcade` baseline (`24×24` borderless)
 - **Canvas:** `width="512" height="512" viewBox="0 0 512 512" shape-rendering="crispEdges"`.
-- **Exact pixel grid:** **32 × 32 grid of 15-unit pixels** (`32 × 15 = 480`), centered with a **16-unit margin** on all sides (`16 + 480 + 16 = 512`).
-  - Pixel `(col, row)` for `0 ≤ col, row < 32` sits at `x = 16 + col * 15`, `y = 16 + row * 15`.
+- **Exact pixel grid:** **24 × 24 grid of 20-unit pixels** (`24 × 20 = 480`), centered with a **16-unit margin** on all sides (`16 + 480 + 16 = 512`).
+  - Pixel `(col, row)` for `0 ≤ col, row < 24` sits at `x = 16 + col * 20`, `y = 16 + row * 20`.
+  - Fine-detail handcrafted overrides (monogram cards, folder emblems, file-type glyphs) may remain on the **32 × 32 grid of 15-unit pixels** (`16 + col * 15`, `16 + row * 15`) when `24×24` would blur letterforms or small emblems.
 - **Borderless by default:** Silhouettes sit directly on the canvas with no outer `icon_shadow` border (pass `--outline` to [`build_arcade.py`](docs/reference.md#build_arcadepy) only when a 1px outline is explicitly requested).
 - **Structure & seam prevention:** Group all pixels of the same color into a **single `<path>`** of `M<x> <y>h<w>v15h-<w>z` subpaths, with `fill="{{ icon_* }}" stroke="{{ icon_* }}"` (hairline same-color stroke prevents anti-aliasing gaps between adjacent cells).
 - **Flat fills:** Use solid `{{ icon_main }}`, `{{ icon_main_end }}`, `{{ icon_body }}`, `{{ icon_paper }}`, `{{ icon_mark }}`, `{{ icon_edge }}`, and `{{ icon_contrast }}`.

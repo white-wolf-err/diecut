@@ -151,10 +151,10 @@ Freedesktop themes automatically match standard XDG folders (`Desktop`, `Documen
    ./convert_papirus.py --all --contexts apps places mimetypes devices emblems
    ```
 
-3. Generate uniform borderless `32×32` Arcade templates from the finalized Papercraft stack.
+3. Generate uniform borderless `24×24` Arcade templates from the finalized Papercraft stack.
 
    ```bash
-   ./build_arcade.py --all --grid 32
+   ./build_arcade.py --all --grid 24
    ```
 
 4. Lint and build both variants with `--include-generated`.

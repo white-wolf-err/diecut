@@ -417,7 +417,10 @@ def _worker(args_tuple: tuple[str, str, str, int, bool, float, int]) -> tuple[st
             if ctx == "places" and (name.startswith("folder") or name.startswith("user-")):
                 # Keep folder emblem contrast aligned on icon_edge across both variants.
                 tpl = tpl.replace("{{ icon_ink }}", "{{ icon_edge }}")
-            pad = 1 if (ctx == "mimetypes" and not outline and grid == 32) else 0
+            if ctx == "mimetypes" and not outline:
+                pad = 2 if grid == 24 else (1 if grid == 32 else 0)
+            else:
+                pad = 0
             arc_tpl = pixelize_template(
                 tpl,
                 name,
@@ -476,7 +479,7 @@ def main() -> int:
     g = parser.add_mutually_exclusive_group(required=True)
     g.add_argument("--benchmark", action="store_true")
     g.add_argument("--all", action="store_true")
-    parser.add_argument("--grid", type=int, default=32, choices=[16, 20, 24, 28, 32])
+    parser.add_argument("--grid", type=int, default=24, choices=[16, 20, 24, 28, 32])
     parser.add_argument("--outline", action="store_true", help="Add 1px icon_shadow outline (default: borderless)")
     parser.add_argument("--no-outline", action="store_true", help="Deprecated alias (borderless is now the default)")
     parser.add_argument("--alpha-thresh", type=float, default=0.28)
