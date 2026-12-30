@@ -589,95 +589,16 @@ for name in "${install_variants[@]}"; do
   fi
 done
 
-# 8. Optional activation in existing desktop configs.
+# 8. Optional activation in existing desktop configs (delegated to switch_theme.py).
 if [[ "$ACTIVATE" != "none" ]]; then
   THEME_NAME="diecut-${ACTIVATE}"
   info "Activating ${THEME_NAME} in existing desktop configs..."
-
-  if command -v gsettings >/dev/null 2>&1; then
-    if gsettings writable org.gnome.desktop.interface icon-theme >/dev/null 2>&1; then
-      run_cmd gsettings set org.gnome.desktop.interface icon-theme "$THEME_NAME"
-    fi
-  fi
-
+  switch_args=(set "$THEME_NAME" --no-refresh)
+  [[ "$TOUCH_COSMIC" -eq 0 ]] && switch_args+=(--exclude cosmic)
   if [[ "$DRY_RUN" -eq 1 ]]; then
-    for f in \
-      "${XDG_CONFIG_HOME}/gtk-3.0/settings.ini" \
-      "${XDG_CONFIG_HOME}/gtk-4.0/settings.ini" \
-      "${XDG_CONFIG_HOME}/qt5ct/qt5ct.conf" \
-      "${XDG_CONFIG_HOME}/qt6ct/qt6ct.conf" \
-      "${XDG_CONFIG_HOME}/kdeglobals"; do
-      [[ -f "$f" ]] && printf '[dry-run] update icon theme in %s -> %s\n' "$f" "$THEME_NAME"
-    done
-  else
-    "$PYTHON_BIN" - "$XDG_CONFIG_HOME" "$THEME_NAME" "$TOUCH_COSMIC" <<'PYEOF'
-import pathlib, sys
-
-xdg = pathlib.Path(sys.argv[1])
-theme = sys.argv[2]
-touch_cosmic = sys.argv[3] == "1"
-
-targets = [
-    (xdg / "gtk-3.0/settings.ini", "Settings", "gtk-icon-theme-name"),
-    (xdg / "gtk-4.0/settings.ini", "Settings", "gtk-icon-theme-name"),
-    (xdg / "qt5ct/qt5ct.conf", "Appearance", "icon_theme"),
-    (xdg / "qt6ct/qt6ct.conf", "Appearance", "icon_theme"),
-    (xdg / "kdeglobals", "Icons", "Theme"),
-]
-
-for path, section, key in targets:
-    if not path.is_file():
-        continue
-    text = path.read_text(encoding="utf-8")
-    lines = text.splitlines(keepends=True)
-    header = f"[{section}]"
-    in_sec = False
-    sec_found = False
-    updated = False
-    out = []
-    for line in lines:
-        stripped = line.strip()
-        if stripped.startswith("[") and stripped.endswith("]"):
-            if in_sec and not updated:
-                out.append(f"{key}={theme}\n")
-                updated = True
-            in_sec = stripped == header
-            if in_sec:
-                sec_found = True
-            out.append(line)
-            continue
-        if in_sec and stripped.startswith(f"{key}") and "=" in stripped:
-            lhs = stripped.split("=", 1)[0].strip()
-            if lhs == key:
-                out.append(f"{key}={theme}\n")
-                updated = True
-                continue
-        out.append(line)
-    if in_sec and not updated:
-        out.append(f"{key}={theme}\n")
-        updated = True
-    if not sec_found:
-        if out and not out[-1].endswith("\n"):
-            out[-1] += "\n"
-        out.append(f"\n{header}\n{key}={theme}\n")
-    new_text = "".join(out)
-    if new_text != text:
-        path.write_text(new_text, encoding="utf-8")
-        print(f"  updated {path}")
-
-if touch_cosmic:
-    cosmic_root = xdg / "cosmic"
-    if cosmic_root.is_dir():
-        for f in sorted(cosmic_root.glob("*/v2/icon_theme")):
-            if not f.is_file():
-                continue
-            bak = f.with_suffix(".bak")
-            if not bak.exists():
-                bak.write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
-            f.write_text(f'"{theme}"\n', encoding="utf-8")
-            print(f"  updated {f}")
-PYEOF
+    switch_args+=(--dry-run --force)
   fi
+  "$PYTHON_BIN" "${REPO_ROOT}/switch_theme.py" "${switch_args[@]}"
 fi
 
 # 9. Final summary.

@@ -24,11 +24,50 @@ Interactive (when stdin is a TTY) and scriptable installer for cloned checkouts.
 | `--rebuild-generated` | off | Forces regenerating `generated/` from Papirus. |
 | `--papirus-dir PATH` | auto-detected | Explicit Papirus theme directory. |
 | `--save-config` | off | Copies selected config to `$XDG_CONFIG_HOME/diecut/diecut.toml` (backs up existing to `.bak`). |
-| `--activate {none,papercraft,arcade}` | `none` (prompted interactively) | Updates existing `gsettings`, GTK 3/4, `qt5ct`/`qt6ct`, and `kdeglobals` configs. |
-| `--cosmic` | off | Also updates `libcosmic` `v2/icon_theme` files when activating. |
+| `--activate {none,papercraft,arcade}` | `none` (prompted interactively) | Updates existing desktop configs via [`switch_theme.py`](#switch_themepy) (skips COSMIC unless `--cosmic` is passed). |
+| `--cosmic` | off | Also updates active `libcosmic` `v2/icon_theme` files when activating. |
 | `--no-cache` | off | Skips `gtk-update-icon-cache` / `gtk4-update-icon-cache`. |
 | `--uninstall` | off | Removes `diecut-papercraft` / `diecut-arcade` from `--install-dir`. |
 | `--dry-run` | off | Prints planned commands without modifying files. |
+
+---
+
+## `switch_theme.py`
+
+Standalone Python 3.8+ standard-library switcher (zero imports from the rest of the repo) that applies `diecut-*` or any Freedesktop icon theme across Linux DEs/toolkits or system-wide `/etc` defaults, with atomic config writes, symlink safety, inherited-theme checks, rollback snapshots, cache refresh, and live daemon reloads.
+
+```bash
+./switch_theme.py [status | list | backups | restore | toggle | set <theme>] [OPTIONS]
+```
+
+Running `./switch_theme.py` with no arguments opens an interactive picker on a TTY (or prints `status` when non-interactive). Passing a theme name directly (e.g. `./switch_theme.py diecut-arcade`) is shorthand for `set <theme>`. Shorthands `papercraft` and `arcade` expand to `diecut-papercraft` and `diecut-arcade`.
+
+### Subcommands
+
+| Command | Effect |
+| :--- | :--- |
+| `set <theme>` | Applies `<theme>` (or `--variant` / `--preset`) across selected targets and saves a rollback snapshot under `$XDG_STATE_HOME/diecut/backups/`. |
+| `toggle` | Flips active `diecut-papercraft` ↔ `diecut-arcade` while preserving any preset suffix (e.g. `-nord`). |
+| `status` | Reports active icon theme across detected targets, flags mismatches and missing themes, and shows Flatpak access. |
+| `list [--all] [--system]` | Lists installed `diecut-*` themes (`--all` includes system themes). |
+| `backups [--system]` | Lists saved rollback snapshots. |
+| `restore [ID\|latest]` | Restores files, `gsettings`, and `xfconf` values from a saved snapshot. |
+
+### Key options
+
+| Flag | Effect |
+| :--- | :--- |
+| `--target`, `--only LIST` | Comma-separated or repeatable target(s): `gnome`, `gtk2`, `gtk3`, `gtk4`, `kde`, `qt5`, `qt6`, `cosmic`, `xfce`, `cinnamon`, `mate`, `lxqt`, `lxde`, `xsettingsd`, `flatpak`, `all`. |
+| `--exclude LIST` | Skip specified target(s). |
+| `--de PROFILE` | Scope by desktop profile: `auto`, `all`, `gnome`, `ubuntu`, `pop`, `budgie`, `kde`/`plasma`, `xfce`, `cinnamon`, `mate`, `cosmic`, `lxqt`, `lxde`, `wlroots`, `hyprland`, `sway`, `niri`, `river`, `i3`, `bspwm`, `awesome`, `openbox`, `labwc`. |
+| `--variant {papercraft,arcade}` / `--preset SLUG` | Resolve `diecut-<variant>[-<preset>]` without typing the full name. |
+| `--create` | Create missing config files for explicitly targeted toolkits/DEs. |
+| `--cosmic-bundles` | Also update saved `CosmicThemeBundle.*` presets (by default only active `CosmicTheme.{Dark,Light}{,.Builder}` files are touched). |
+| `--flatpak` | Run `flatpak override --user --filesystem=xdg-data/icons:ro` (or `~/.icons:ro`) for sandboxed apps. |
+| `--system` | Update `/etc/gtk-3.0/settings.ini`, `/etc/gtk-4.0/settings.ini`, `/etc/xdg/kdeglobals`, and `/etc/dconf/db/local.d/00-diecut-icons` (requires root and a theme installed under `/usr/share/icons` or `/usr/local/share/icons`). |
+| `--force` | Proceed even if the theme is missing from expected icon directories. |
+| `--no-backup` / `--no-refresh` | Skip snapshot creation or icon-cache/daemon reloads (`gtk-update-icon-cache`, `gtk4-update-icon-cache`, `dconf update`, `xsettingsd` `SIGHUP`, KDE `KIconLoader` signal). |
+| `--dry-run` / `--json` | Preview changes without writing, or emit structured JSON output. |
 
 ---
 

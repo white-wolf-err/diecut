@@ -4,6 +4,52 @@ Task-focused recipes. Each guide assumes you have completed the [Quick start](..
 
 ---
 
+## Switch active icon theme across desktops (or roll back)
+
+**End result:** consistent active icon theme across GTK, Qt, KDE, GNOME, COSMIC, XFCE, Cinnamon, MATE, LXQt, LXDE, `xsettingsd`, and optionally Flatpak or system-wide `/etc` defaults — with instant rollback.
+
+**Assumes:** [`switch_theme.py`](reference.md#switch_themepy).
+
+1. Check what every detected desktop config currently uses.
+
+   ```bash
+   ./switch_theme.py status
+   ```
+
+2. List installed `diecut` themes (including any preset release archives extracted into `~/.local/share/icons/`).
+
+   ```bash
+   ./switch_theme.py list
+   ```
+
+3. Switch everywhere detected, restrict to one DE/toolkit, or preview first with `--dry-run`.
+
+   ```bash
+   ./switch_theme.py diecut-arcade --dry-run
+   ./switch_theme.py diecut-arcade --flatpak
+   ./switch_theme.py set papercraft --de kde
+   ./switch_theme.py set diecut-papercraft-nord --exclude cosmic
+   ./switch_theme.py toggle
+   ```
+
+4. For system-wide defaults across users, install the theme into `/usr/share/icons/` first, then run with `sudo`.
+
+   ```bash
+   sudo ./install.sh --yes --copy --install-dir /usr/share/icons
+   sudo ./switch_theme.py set diecut-papercraft --system
+   ```
+
+5. Undo any switch from the automatic snapshot history.
+
+   ```bash
+   ./switch_theme.py backups
+   ./switch_theme.py restore latest
+   ```
+
+*(Read-only config symlinks such as NixOS/Home Manager `/nix/store` links are skipped safely instead of being overwritten.)*
+
+---
+
 ## Switch palettes with a preset
 
 **End result:** both themes rebuilt with one of the 6 shipped [presets](../README.md#palette).

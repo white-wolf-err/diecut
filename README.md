@@ -130,12 +130,24 @@ ln -sfn "$PWD/dist/diecut-arcade" ~/.local/share/icons/diecut-arcade
 
 </details>
 
-#### 3. Activate the theme
+#### 3. Activate or switch themes
 
-Select `diecut-papercraft` or `diecut-arcade` in your desktop settings.
+Use the standalone [`switch_theme.py`](docs/reference.md#switch_themepy) helper to set `diecut-papercraft` or `diecut-arcade` (or any preset release archive like `diecut-arcade-nord`) across your whole desktop or just one DE, with automatic snapshots and one-command rollback:
+
+```bash
+./switch_theme.py                                      # interactive picker on a TTY
+./switch_theme.py status                               # inspect active theme across all DEs
+./switch_theme.py diecut-arcade                        # switch everywhere detected
+./switch_theme.py set papercraft --de kde              # switch KDE/Qt/GTK only
+./switch_theme.py set diecut-arcade-nord --flatpak     # also grant Flatpak read access
+./switch_theme.py toggle                               # flip papercraft <-> arcade
+./switch_theme.py restore latest                       # undo the last switch
+```
+
+See [`switch_theme.py` reference](docs/reference.md#switch_themepy) for all DE profiles (`gnome`, `kde`, `xfce`, `cosmic`, `cinnamon`, `mate`, `lxqt`, `lxde`, `hyprland`, `sway`, `niri`, etc.), `--system` defaults under `/etc`, `--dry-run`, and `--json`.
 
 <details>
-<summary>Common GTK, Qt, and KDE config paths</summary>
+<summary>Manual GTK, Qt, and KDE config paths</summary>
 
 ```bash
 # GNOME / GTK / libadwaita
