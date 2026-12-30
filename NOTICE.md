@@ -51,7 +51,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## 4. ArtCraft Suite (`storytold/*`) — MIT OR Apache-2.0
 
-The official ArtCraft app icons re-tokenized into `icons/papercraft/apps/ai.storyteller.*.svg.tpl` (`anicraft`, `artcraft-launcher`, `designcraft`, `effectcraft`, `figcraft`, `filmcraft`, `fontcraft`, `gridcraft`, `lightcraft`, `loopcraft`, `materialcraft`, `pdfcraft`, `photocraft`, `soundcraft`, `texturecraft`, `vectorcraft`, `wordcraft`) and their `32×32` Arcade derivatives originate from the respective [storytold](https://github.com/storytold) repositories, which license those icons under `MIT OR Apache-2.0`. Used here under the MIT option:
+The official ArtCraft app icons re-tokenized into `icons/papercraft/apps/ai.storyteller.*.svg.tpl` (`anicraft`, `artcraft-launcher`, `designcraft`, `effectcraft`, `figcraft`, `filmcraft`, `fontcraft`, `gridcraft`, `lightcraft`, `loopcraft`, `materialcraft`, `pdfcraft`, `photocraft`, `soundcraft`, `texturecraft`, `vectorcraft`, `wordcraft`) and their `24×24` / `32×32` Arcade derivatives originate from the respective [storytold](https://github.com/storytold) repositories, which license those icons under `MIT OR Apache-2.0`. Used here under the MIT option:
 
 ```text
 MIT License

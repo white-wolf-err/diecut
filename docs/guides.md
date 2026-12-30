@@ -95,7 +95,7 @@ Available presets in [`presets/`](../presets/): `tokyo-night.toml`, `catppuccin-
 2. Inspect the app's real upstream SVG or PNG under `/usr/share/icons/`, `/usr/share/pixmaps/`, or Flatpak exports so the geometry stays faithful to the real logo.
 3. Author matching templates using only the 11 [color tokens](reference.md#color-tokens):
    - `icons/papercraft/apps/<icon-key>.svg.tpl` (follow [Papercraft style spec](../DESIGN.md#2-papercraft-style-spec)).
-   - `icons/arcade/apps/<icon-key>.svg.tpl` (borderless `32×32` `15`-unit grid; follow [Arcade style spec](../DESIGN.md#3-arcade-style-spec)).
+   - `icons/arcade/apps/<icon-key>.svg.tpl` (borderless `24×24` `20`-unit grid, or `32×32` for fine monograms/emblems; follow [Arcade style spec](../DESIGN.md#3-arcade-style-spec)).
 4. Add alternate icon names (if the app ships more than one `Icon=` key) to [`manifests/aliases.toml`](reference.md#aliases).
 5. Validate with [`lint`](reference.md#lint) and rebuild with [`build`](reference.md#build).
 

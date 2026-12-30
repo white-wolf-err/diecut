@@ -489,7 +489,7 @@ def find_user_papirus_apps() -> list[tuple[str, str]]:
         for p in (ROOT / "reference/omarchy/icons/papercraft").glob("*.svg.tpl")
     } | {
         p.name[:-8].lower()
-        for p in (ROOT / "reference/sabb4th-omarchy-icons/papercraft").glob("*.svg.tpl")
+        for p in (ROOT / "icons/papercraft/apps").glob("*.svg.tpl")
     }
     pap_map = {
         (p.name[:-4] if p.name.endswith(".svg") else p.name).lower(): (
@@ -548,9 +548,9 @@ def cmd_pilot() -> int:
         ("Alacritty", ROOT / "reference/omarchy/icons/papercraft/Alacritty.svg.tpl"),
         ("Firefox", ROOT / "reference/omarchy/icons/papercraft/firefox.svg.tpl"),
         ("Ghostty", ROOT / "reference/omarchy/icons/papercraft/com.mitchellh.ghostty.svg.tpl"),
-        ("Yazi", ROOT / "reference/sabb4th-omarchy-icons/papercraft/yazi.svg.tpl"),
-        ("GDrive", ROOT / "reference/sabb4th-omarchy-icons/papercraft/google-drive.svg.tpl"),
-        ("Helium", ROOT / "reference/sabb4th-omarchy-icons/papercraft/helium-browser.svg.tpl"),
+        ("Yazi", ROOT / "icons/papercraft/apps/yazi.svg.tpl"),
+        ("Opera GX", ROOT / "icons/papercraft/apps/opera-gx.svg.tpl"),
+        ("Helium", ROOT / "icons/papercraft/apps/helium-browser.svg.tpl"),
     ]
 
     user_hits = find_user_papirus_apps()
@@ -585,7 +585,7 @@ def cmd_pilot() -> int:
             '<text x="540" y="54" text-anchor="middle" font-family="Sans" font-size="26" font-weight="700" fill="#c0caf5">Step 3 Test — Handcrafted Papercraft vs Auto-Converted Papirus</text>',
             '<text x="540" y="84" text-anchor="middle" font-family="Sans" font-size="14" fill="#787c99">Your actual installed apps + folders + file types, mapped to the 11 Tokyo Night {{ icon_* }} tokens</text>',
             # Tier 1 band
-            '<text x="64" y="128" font-family="Sans" font-size="16" font-weight="700" fill="#bb9af7">Tier 1 — Handcrafted reference (Omarchy + sabb4th)</text>',
+            '<text x="64" y="128" font-family="Sans" font-size="16" font-weight="700" fill="#bb9af7">Tier 1 — Handcrafted reference (Omarchy + diecut)</text>',
             '<rect x="52" y="140" width="976" height="148" rx="18" fill="#13141c" stroke="#292e42" stroke-width="2"/>',
         ]
         for i, (lbl, p) in enumerate(handcrafted):

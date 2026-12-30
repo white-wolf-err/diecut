@@ -1,0 +1,51 @@
+name: Build Release Archives
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing Git tag or new tag to publish archives to (e.g. v1.0.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends librsvg2-bin libgtk-3-bin papirus-icon-theme
+
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Generate full Papirus and 24x24 Arcade base sets
+        run: |
+          ./convert_papirus.py --all --contexts apps places mimetypes devices emblems
+          ./build_arcade.py --all --grid 24
+
+      - name: Lint templates
+        run: ./diecut.py lint --variant both --include-generated
+
+      - name: Package preset release archives
+        run: |
+          ./package_release.py --include-generated --out-dir dist/releases
+          (cd dist/releases && sha256sum -c SHA256SUMS.txt)
+
+      - name: Upload assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "${{ inputs.tag }}" dist/releases/*.tar.xz dist/releases/SHA256SUMS.txt --clobber

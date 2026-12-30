@@ -230,7 +230,7 @@ def collect_sources(
     """Return {context: {icon_name: path}} with highest-priority source winning.
 
     For arcade, reference/ (16x16 chunky + older boxed icons) is skipped by default so
-    every icon stays at a uniform crisp 32x32 grid from generated/arcade + icons/arcade.
+    every icon stays at a uniform crisp 24x24 grid from generated/arcade + icons/arcade.
     """
     if use_reference is None:
         use_reference = variant == "papercraft"
@@ -356,7 +356,7 @@ def variant_theme_cfg(base_cfg: dict, variant: str) -> dict:
     if variant == "arcade":
         cfg["name"] = "diecut-arcade"
         cfg["display_name"] = "diecut Arcade"
-        cfg["comment"] = "Dynamic 32x32 Arcade pixel-art icon theme rendered from diecut.toml"
+        cfg["comment"] = "Dynamic 24x24 Arcade pixel-art icon theme rendered from diecut.toml"
     return cfg
 
 
@@ -381,6 +381,13 @@ def cmd_lint(args: argparse.Namespace) -> int:
                 for forbidden in ("<filter", "<style"):
                     if forbidden in txt:
                         errors.append(f"{var}/{ctx}/{name}: contains {forbidden}")
+                # Reject literal hex colors in paint attributes/properties (ignore #id refs like xlink:href="#abc123").
+                for m_hex in re.finditer(
+                    r"""(?:fill|stroke|stop-color|flood-color|lighting-color|color)\s*[:=]\s*["']?\s*(#[0-9a-fA-F]{3,8})\b""",
+                    txt,
+                    re.I,
+                ):
+                    errors.append(f"{var}/{ctx}/{name}: contains literal hex color {m_hex.group(1)}")
     print(f"Linted {total} .svg.tpl templates across {','.join(variants)} ({len(errors)} issue(s)).")
     for e in errors[:40]:
         print(f"  - {e}")

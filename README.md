@@ -2,13 +2,13 @@
 
 # diecut
 
-**Dynamic Papercraft & borderless 32×32 Arcade Linux icon themes — driven by one palette file.**
+**Dynamic Papercraft & borderless 24×24 Arcade Linux icon themes — driven by one palette file.**
 
 Recolor your entire desktop — apps, folders, and file types — from a single shell-agnostic TOML config.
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 ![CI](https://github.com/white-wolf-err/diecut/actions/workflows/ci.yml/badge.svg)
-![Variants: Papercraft & Arcade 32x32](https://img.shields.io/badge/variants-Papercraft%20%C2%B7%20Arcade%2032%C3%9732-bb9af7.svg)
+![Variants: Papercraft & Arcade 24x24](https://img.shields.io/badge/variants-Papercraft%20%C2%B7%20Arcade%2024%C3%9724-bb9af7.svg)
 ![Presets: 6](https://img.shields.io/badge/presets-6%20themes-7aa2f7.svg)
 ![Python: 3.11+](https://img.shields.io/badge/python-3.11%2B-8faef6.svg)
 
@@ -29,7 +29,7 @@ Static icon packs hardcode hex colors across thousands of SVGs. Switching colors
 | Capability | What it gives you |
 | :--- | :--- |
 | **One template, any palette** | Every `.svg.tpl` uses 11 semantic `{{ icon_* }}` tokens — recolor every icon from one TOML file. |
-| **Two matching variants** | **Papercraft** (`512×512` layered flat SVG with hard shadows) and **Arcade** (borderless `32×32` pixel art). |
+| **Two matching variants** | **Papercraft** (`512×512` layered flat SVG with hard shadows) and **Arcade** (borderless `24×24` pixel art). |
 | **Faithful silhouettes** | Handcrafted overrides follow each app's real upstream logo with bare marks — no arbitrary boxed tiles. |
 | **Zero Python deps** | Pure Python 3.11+ stdlib; uses `rsvg-convert` and `gtk-update-icon-cache` for rendering and caching. |
 | **Shell-agnostic hooks** | Works with Noctalia, Matugen, Wallust, Pywal, or any script that writes TOML; unchanged builds exit immediately via hash cache. |
@@ -41,7 +41,7 @@ Static icon packs hardcode hex colors across thousands of SVGs. Switching colors
 
 ### Two matching variants, one palette
 
-![Close-up comparison of diecut Papercraft (512x512 layered SVG) and Arcade (32x32 borderless pixel art) in Tokyo Night](docs/assets/papercraft-vs-arcade.png)
+![Close-up comparison of diecut Papercraft (512x512 layered SVG) and Arcade (24x24 borderless pixel art) in Tokyo Night](docs/assets/papercraft-vs-arcade.png)
 
 ### Papercraft across 6 themes
 
@@ -49,9 +49,9 @@ Every row below is rendered directly from [`presets/*.toml`](presets/) through [
 
 ![diecut Papercraft across Tokyo Night, Catppuccin Mocha, Nord, Gruvbox Dark, Rosé Pine, and Catppuccin Latte](docs/assets/themes-papercraft.png)
 
-### Arcade (32×32 borderless) across 6 themes
+### Arcade (24×24 borderless) across 6 themes
 
-![diecut Arcade 32x32 borderless across Tokyo Night, Catppuccin Mocha, Nord, Gruvbox Dark, Rosé Pine, and Catppuccin Latte](docs/assets/themes-arcade.png)
+![diecut Arcade 24x24 borderless across Tokyo Night, Catppuccin Mocha, Nord, Gruvbox Dark, Rosé Pine, and Catppuccin Latte](docs/assets/themes-arcade.png)
 
 > **Light-mode tip:** In [`mode = "light"`](docs/reference.md#palette-derivation) (such as **Catppuccin Latte**), `diecut.py` offsets `icon_paper` 14% from the light background so outer paper silhouettes (`Noctalia`, `mpv`, `Luciole`) stay crisp on light surfaces. Override `icon_paper` explicitly in your TOML to tune contrast further.
 
@@ -84,7 +84,7 @@ Switch to any built-in preset with [`--config`](docs/reference.md#global-options
 
 ### Option A: Download prebuilt release archives
 
-Grab any preset (`.tar.xz` with `6,190` Papercraft or `6,199` Arcade SVGs, `~5,540` symlinks, `LICENSE`, and `NOTICE.md`) from [GitHub Releases](https://github.com/white-wolf-err/diecut/releases/latest) and extract directly into `~/.local/share/icons/`:
+Grab any preset (`.tar.xz` with `6,214` Papercraft or `6,223` Arcade SVGs, `~5,560` symlinks, `LICENSE`, and `NOTICE.md`) from [GitHub Releases](https://github.com/white-wolf-err/diecut/releases/latest) and extract directly into `~/.local/share/icons/`:
 
 ```bash
 mkdir -p ~/.local/share/icons
@@ -174,7 +174,7 @@ A **palette** is the concrete hex mapping assigned to those 11 tokens. You suppl
 A **variant** is a visual style compiled from templates into its own Freedesktop icon theme under `dist/`:
 
 - **`papercraft`** → `dist/diecut-papercraft/` (`512×512` layered geometry with flat hard drop shadows).
-- **`arcade`** → `dist/diecut-arcade/` (`32×32` borderless pixel art on a `15`-unit grid, with optional 1px `--outline`).
+- **`arcade`** → `dist/diecut-arcade/` (`24×24` borderless pixel art on a `20`-unit grid, with optional 1px `--outline`; fine-detail monograms, folders, and file glyphs may remain on `32×32`).
 
 Both variants share the same token names and palette file. See [DESIGN.md](DESIGN.md) for exact geometry and style rules.
 

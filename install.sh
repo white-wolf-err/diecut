@@ -35,7 +35,7 @@ Usage: ./install.sh [OPTIONS]
 
 Interactive by default when run in a terminal without --yes.
 Builds diecut icon themes from this repository, optionally generates the full
-6,190+ icon Papirus/Arcade base set, installs into your icons directory, and
+6,210+ icon Papirus/Arcade base set, installs into your icons directory, and
 can activate the theme in existing GTK/Qt/KDE configs.
 
 Options:
@@ -330,7 +330,7 @@ fi
 if [[ -n "$FOUND_PAPIRUS" ]]; then
   info "Papirus: ${FOUND_PAPIRUS}"
 else
-  info "Papirus: not found (optional; needed only for full 6,190+ icon base; hint: $(pkg_hint papirus))"
+  info "Papirus: not found (optional; needed only for full 6,210+ icon base; hint: $(pkg_hint papirus))"
 fi
 
 HAS_GEN_PAP=0
@@ -418,13 +418,13 @@ if [[ "$INTERACTIVE" -eq 1 ]]; then
 
   if [[ "$WITH_GENERATED" == "auto" ]]; then
     if [[ "$HAS_GEN_PAP" -eq 1 ]] && { [[ "$VARIANT" == "papercraft" ]] || [[ "$HAS_GEN_ARC" -eq 1 ]]; }; then
-      if prompt_yn "Use existing generated/ full icon set (~6,190 icons)?" "y"; then
+      if prompt_yn "Use existing generated/ full icon set (~6,210 icons)?" "y"; then
         WITH_GENERATED="yes"
       else
         WITH_GENERATED="no"
       fi
     elif [[ -n "$FOUND_PAPIRUS" ]]; then
-      if prompt_yn "Generate full 6,190+ icon base from Papirus now?" "y"; then
+      if prompt_yn "Generate full 6,210+ icon base from Papirus now?" "y"; then
         WITH_GENERATED="yes"
       else
         WITH_GENERATED="no"

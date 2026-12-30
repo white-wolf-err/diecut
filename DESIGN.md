@@ -95,7 +95,7 @@ Choose the archetype that best matches the app's real identity (always inspect t
 <details>
 <summary>Upstream Omarchy reference baseline (16×16 with outline)</summary>
 
-The upstream `reference/*/arcade/` templates use a **16 × 16 grid of 28-unit pixels** (`32 + col * 28`, `32 + row * 28`) with a 1px `icon_edge` / `icon_shadow` outline. `diecut.py` skips `reference/*/arcade/` by default so `diecut-arcade` stays uniformly `32×32` borderless.
+The upstream `reference/*/arcade/` templates use a **16 × 16 grid of 28-unit pixels** (`32 + col * 28`, `32 + row * 28`) with a 1px `icon_edge` / `icon_shadow` outline. `diecut.py` skips `reference/*/arcade/` by default so `diecut-arcade` stays on its borderless `24×24` baseline.
 
 </details>
 
@@ -105,6 +105,6 @@ The upstream `reference/*/arcade/` templates use a **16 × 16 grid of 28-unit pi
 
 1. **Get ground truth first.** Locate the app's real icon SVG/PNG (installed under `/usr/share/icons/`, `/usr/share/pixmaps/`, Flatpak exports, or upstream repo) and confirm the exact `Icon=` key from its `.desktop` file.
 2. **Design Papercraft first.** Pick one of the 3 archetypes, trace/simplify to clean flat geometry on `512×512`, assign tokens from Section 1, add hard `icon_shadow` offsets, keep XML minimal and Qt-safe.
-3. **Design Arcade on the 32×32 borderless grid.** Translate the same silhouette and token assignment onto the `32×32` (`15`-unit) pixel grid with deliberate detail placement and no outer `icon_shadow` border.
+3. **Design Arcade on the 24×24 borderless grid.** Translate the same silhouette and token assignment onto the `24×24` (`20`-unit) pixel grid with deliberate detail placement and no outer `icon_shadow` border (use `32×32` only when fine monograms or small emblems lose legibility at `24×24`).
 4. **Visually QA before keeping.** Render both SVGs via `rsvg-convert` at `16`, `24`, `48`, `64`, and `128px` on **both dark (`#1a1b26`) and light (`#e8eaf6`) backgrounds** (and test with a second non-Tokyo-Night palette to catch contrast bugs or hardcoded hex leaks).
 5. **No hardcoded hex colors.** Lint every `.svg.tpl` to reject any `#...` color literal (except inside gradient-free neutral masks if ever needed — prefer zero literals).

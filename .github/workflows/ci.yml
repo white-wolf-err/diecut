@@ -15,6 +15,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
       - name: Lint templates
         run: |
           bash -n install.sh

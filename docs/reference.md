@@ -88,7 +88,7 @@ Renders templates and [alias](../README.md#alias) symlinks into `dist/diecut-<va
 
 ## `convert_papirus.py`
 
-Converts a local Papirus icon set (`~/.local/share/icons/Papirus/64x64`, plus `32x32/emblems` for `emblems`) into `generated/papercraft/` templates and regenerates [`manifests/papirus-links.json`](#papirus-links). Concept: [Source layer](../README.md#source-layer).
+Converts a local Papirus icon set (`64x64`, plus `32x32/emblems` for `emblems` — auto-detected across user and system icon dirs, or via `--papirus-dir`) into `generated/papercraft/` templates and regenerates [`manifests/papirus-links.json`](#papirus-links). Concept: [Source layer](../README.md#source-layer).
 
 ```bash
 ./convert_papirus.py (--pilot | --all) \
