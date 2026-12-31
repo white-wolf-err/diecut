@@ -117,4 +117,9 @@ folder-git-repos = "folder-git"
 folder-settings = "folder-config"
 folder-desktop = "user-desktop"
 
+[mimetypes]
+"text-x-shellscript" = "text-x-script"
+"application-vnd.oasis.opendocument.base" = "application-vnd.oasis.opendocument.database"
+"video-matroska" = "video-x-generic"
+
 

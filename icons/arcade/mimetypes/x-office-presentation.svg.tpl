@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" shape-rendering="crispEdges">
+  <title>x-office-presentation</title>
+  <desc>Borderless 32x32 Arcade presentation slide sheet (.pptx/.odp).</desc>
+  <!-- Hand-pixeled 32x32 borderless Arcade template (15-unit pixels, 16-unit margin). -->
+  <path fill="{{ icon_edge }}" stroke="{{ icon_edge }}" d="M331 151h90v15h-90zM106 436h300v15h-300z"/>
+  <path fill="{{ icon_main }}" stroke="{{ icon_main }}" d="M106 61h225v15h-225zM91 76h240v15h-240zM91 91h240v15h-240zM91 106h240v15h-240zM91 121h240v15h-240zM91 136h240v15h-240zM91 151h240v15h-240zM91 166h330v15h-330zM91 181h330v15h-330zM91 196h90v15h-90zM226 196h30v15h-30zM361 196h60v15h-60zM91 211h60v15h-60zM241 211h180v15h-180zM91 226h45v15h-45zM241 226h15v15h-15zM361 226h60v15h-60zM91 241h45v15h-45zM241 241h180v15h-180zM91 256h45v15h-45zM241 256h15v15h-15zM361 256h60v15h-60zM91 271h60v15h-60zM226 271h195v15h-195zM91 286h90v15h-90zM211 286h45v15h-45zM361 286h60v15h-60zM91 301h330v15h-330zM91 316h45v15h-45zM376 316h45v15h-45zM91 331h45v15h-45zM376 331h45v15h-45zM91 346h330v15h-330zM91 361h45v15h-45zM286 361h135v15h-135zM91 376h45v15h-45zM286 376h135v15h-135zM91 391h330v15h-330zM91 406h330v15h-330zM91 421h330v15h-330z"/>
+  <path fill="{{ icon_main_end }}" stroke="{{ icon_main_end }}" d="M331 76h15v15h-15zM331 91h30v15h-30zM331 106h45v15h-45zM331 121h60v15h-60zM331 136h75v15h-75zM181 211h15v15h-15zM151 226h60v15h-60zM151 241h45v15h-45zM151 256h30v15h-30z"/>
+  <path fill="{{ icon_mark }}" stroke="{{ icon_mark }}" d="M196 241h15v15h-15zM181 256h45v15h-45zM181 271h30v15h-30z"/>
+  <path fill="{{ icon_paper }}" stroke="{{ icon_paper }}" d="M181 196h45v15h-45zM256 196h105v15h-105zM151 211h30v15h-30zM196 211h45v15h-45zM136 226h15v15h-15zM211 226h30v15h-30zM256 226h105v15h-105zM136 241h15v15h-15zM211 241h30v15h-30zM136 256h15v15h-15zM226 256h15v15h-15zM256 256h105v15h-105zM151 271h30v15h-30zM211 271h15v15h-15zM181 286h30v15h-30zM256 286h105v15h-105zM136 316h240v15h-240zM136 331h240v15h-240zM136 361h150v15h-150zM136 376h150v15h-150z"/>
+</svg>

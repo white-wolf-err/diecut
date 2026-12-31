@@ -226,16 +226,24 @@ def build_color_map(weights: dict[str, float]) -> dict[str, str]:
     for idx, cl in enumerate(clusters):
         shades = sorted(cl, key=lambda x: x[3])  # dark -> light
         if idx == 0:
+            total_w = sum(x[1] for x in cl)
             if len(shades) == 1:
                 cmap[shades[0][0]] = "{{ icon_main }}"
             elif len(shades) == 2:
                 cmap[shades[0][0]] = "{{ icon_main }}"
                 cmap[shades[1][0]] = "{{ icon_main_end }}"
             else:
-                cmap[shades[0][0]] = "{{ icon_edge }}" if shades[0][3] < 0.38 else "{{ icon_ink }}"
-                for mid in shades[1:-1]:
-                    cmap[mid[0]] = "{{ icon_main }}"
-                cmap[shades[-1][0]] = "{{ icon_main_end }}"
+                darkest_frac = (shades[0][1] / total_w) if total_w > 0 else 0.0
+                if darkest_frac < 0.30 and shades[0][3] < 0.40:
+                    cmap[shades[0][0]] = "{{ icon_edge }}"
+                    for mid in shades[1:-1]:
+                        cmap[mid[0]] = "{{ icon_main }}"
+                    cmap[shades[-1][0]] = "{{ icon_main_end }}"
+                else:
+                    # Keep dominant saturated silhouettes (e.g. x-office-document) bright.
+                    cmap[shades[0][0]] = "{{ icon_main }}"
+                    for lighter in shades[1:]:
+                        cmap[lighter[0]] = "{{ icon_paper }}" if lighter[3] >= 0.80 else "{{ icon_main_end }}"
         elif idx == 1:
             if len(shades) == 1:
                 cmap[shades[0][0]] = "{{ icon_mark }}"
@@ -252,19 +260,35 @@ def build_color_map(weights: dict[str, float]) -> dict[str, str]:
                 else:
                     cmap[item[0]] = "{{ icon_main_end }}" if idx % 2 == 0 else "{{ icon_mark }}"
 
-    # Assign neutrals cleanly based on lightness.
-    for hx, w, l in neutrals:
-        if l >= 0.78:
-            cmap[hx] = "{{ icon_paper }}"
-        elif l >= 0.54:
-            # Large mid-grey cabinets (like Nautilus) read cleaner as icon_body/icon_ink
-            cmap[hx] = "{{ icon_ink }}" if w < 10 else "{{ icon_edge }}"
-        elif l >= 0.34:
-            cmap[hx] = "{{ icon_edge }}"
-        elif l >= 0.14:
-            cmap[hx] = "{{ icon_body }}"
+    # Rescue pure-dark monochrome silhouettes (e.g. kmines, noiz2sa, input-touchpad)
+    # while keeping distinct shades separated (e.g. computer bezel vs screen vs stand).
+    has_bright_neutral = any(l >= 0.78 for _, _, l in neutrals)
+    if not clusters and not has_bright_neutral and neutrals:
+        ordered = sorted(neutrals, key=lambda x: x[2])
+        if len(ordered) == 1:
+            cmap[ordered[0][0]] = "{{ icon_main }}"
+        elif len(ordered) == 2:
+            # Darker inner face / bezel contrast (e.g. laptop, phone, tablet).
+            cmap[ordered[0][0]] = "{{ icon_edge }}"
+            cmap[ordered[1][0]] = "{{ icon_main }}"
         else:
-            cmap[hx] = "{{ icon_shadow }}"
+            cmap[ordered[0][0]] = "{{ icon_edge }}"
+            for mid in ordered[1:-1]:
+                cmap[mid[0]] = "{{ icon_main }}"
+            cmap[ordered[-1][0]] = "{{ icon_main_end }}" if ordered[-1][2] < 0.68 else "{{ icon_paper }}"
+    else:
+        for hx, w, l in neutrals:
+            if l >= 0.78:
+                cmap[hx] = "{{ icon_paper }}"
+            elif l >= 0.54:
+                # Large mid-grey cabinets (like Nautilus) read cleaner as icon_body/icon_ink
+                cmap[hx] = "{{ icon_ink }}" if w < 10 else "{{ icon_edge }}"
+            elif l >= 0.34:
+                cmap[hx] = "{{ icon_edge }}"
+            elif l >= 0.14:
+                cmap[hx] = "{{ icon_body }}"
+            else:
+                cmap[hx] = "{{ icon_shadow }}"
 
     return cmap
 
@@ -398,10 +422,20 @@ def convert_svg_to_template(src: pathlib.Path, title: str | None = None) -> str:
             st.pop("opacity", None)
             el.set("opacity", new_op)
         elif fill_hx:
-            el.set("fill", cmap.get(fill_hx, "{{ icon_mark }}" if hex_hls(fill_hx)[2] >= 0.22 else "{{ icon_ink }}"))
+            if fill_hx == "#000000" and 0.35 < op <= 0.70:
+                el.set("fill", "{{ icon_edge }}")
+                st.pop("opacity", None)
+                el.attrib.pop("opacity", None)
+            else:
+                el.set("fill", cmap.get(fill_hx, "{{ icon_mark }}" if hex_hls(fill_hx)[2] >= 0.22 else "{{ icon_ink }}"))
             st.pop("fill", None)
         elif tag in SHAPE_TAGS and fill_raw is None and "fill" not in merged and tag != "line":
-            el.set("fill", "{{ icon_shadow }}")
+            if 0.35 < op <= 0.70:
+                el.set("fill", "{{ icon_edge }}")
+                st.pop("opacity", None)
+                el.attrib.pop("opacity", None)
+            else:
+                el.set("fill", "{{ icon_shadow }}")
 
         stroke_raw = st.get("stroke", el.get("stroke"))
         stroke_hx = norm_hex(stroke_raw)
@@ -409,6 +443,11 @@ def convert_svg_to_template(src: pathlib.Path, title: str | None = None) -> str:
             if stroke_hx == "#ffffff" and op <= 0.25:
                 st.pop("stroke", None)
                 el.attrib.pop("stroke", None)
+            elif stroke_hx == "#000000" and 0.35 < op <= 0.70:
+                el.set("stroke", "{{ icon_edge }}")
+                st.pop("stroke", None)
+                st.pop("opacity", None)
+                el.attrib.pop("opacity", None)
             else:
                 el.set(
                     "stroke",
